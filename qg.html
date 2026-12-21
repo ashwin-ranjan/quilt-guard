@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuiltGuard | Modular 50 kg Grain Storage Sack</title>
+  <style>
+    :root {
+      --bg: #edf2e6;
+      --surface: #ffffff;
+      --deep: #06402B;
+      --primary: #265806;
+      --primary-light: #9faa53;
+      --accent: #e1ac00;
+      --accent-soft: #fcf4d9;
+      --text: #162417;
+      --muted: #455442;
+      --border: #c9d5b2;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #e2ebd0;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(6, 64, 43, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(6, 64, 43, 0.98); backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--accent);
+      padding: 0.75rem 4%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      box-shadow: 0 4px 16px rgba(6, 64, 43, 0.22);
+    }
+
+    .brand-menu-wrap { position: relative; display: inline-block; }
+    .brand-btn {
+      background: transparent; border: 1.5px solid transparent; color: #ffffff;
+      font-weight: 800; font-size: 1.25rem; display: inline-flex; align-items: center; gap: 0.45rem;
+      cursor: pointer; padding: 0.25rem 0.55rem; border-radius: 10px; transition: background 0.2s, border-color 0.2s;
+    }
+    .brand-btn:hover, .brand-btn[aria-expanded="true"] { background: rgba(255,255,255,0.1); border-color: rgba(225,172,0,0.5); }
+    .brand-badge { font-size: 0.74rem; font-weight: 800; color: var(--deep); background: var(--accent); padding: 0.14rem 0.48rem; border-radius: 999px; }
+    .brand-caret { font-size: 0.75rem; color: var(--accent); margin-left: 0.1rem; }
+
+    .brand-dropdown {
+      display: none; position: absolute; top: calc(100% + 10px); left: 0; min-width: 225px;
+      background: var(--surface); border: 2px solid var(--deep); border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(6,64,43,0.28); padding: 0.5rem; z-index: 500; gap: 0.4rem; flex-direction: column;
+    }
+    .brand-dropdown.open { display: flex; }
+    .dropdown-action-btn {
+      width: 100%; border: 1.5px solid var(--border); background: var(--bg); color: var(--deep);
+      font-weight: 800; font-size: 0.92rem; padding: 0.65rem 0.85rem; border-radius: 9px; text-align: left;
+      cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.15s ease;
+    }
+    .dropdown-action-btn.primary { background: var(--accent); border-color: var(--deep); color: var(--deep); }
+    .dropdown-action-btn:hover { background: var(--deep); color: var(--accent); border-color: var(--deep); }
+
+    .nav-right { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a, .nav-links button.nav-tab-link {
+      text-decoration: none; color: #e4eed8; font-weight: 600; font-size: 0.88rem;
+      background: none; border: none; cursor: pointer; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links button.nav-tab-link:hover { color: var(--accent); }
+    .nav-active-tab { color: var(--accent) !important; font-weight: 700 !important; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+    .nav-present-btn {
+      background: rgba(255,255,255,0.12) !important; border: 1.5px solid var(--accent) !important; color: var(--accent) !important;
+      padding: 0.34rem 0.8rem; border-radius: 999px; font-weight: 700 !important; font-size: 0.84rem; cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-present-btn:hover { background: var(--accent) !important; color: var(--deep) !important; }
+    .nav-shop-btn { background: var(--accent) !important; color: var(--deep) !important; padding: 0.4rem 0.95rem; border-radius: 999px; font-weight: 800 !important; border: none; cursor: pointer; }
+    .nav-shop-btn:hover { background: #f0bc14 !important; }
+
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.12); padding: 0.2rem; border-radius: 999px; border: 1px solid rgba(225,172,0,0.45); gap: 0.15rem; }
+    .lang-btn { border: none; background: transparent; color: #e4eed8; padding: 0.28rem 0.62rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: var(--deep); }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .guide-subtabs-wrap { max-width: 1120px; margin: 1.75rem auto 0; padding: 0 5%; }
+    .guide-subtabs { display: inline-flex; flex-wrap: wrap; gap: 0.6rem; background: var(--surface); padding: 0.5rem; border-radius: 999px; border: 2px solid var(--primary); box-shadow: var(--shadow); }
+    .guide-subtab-btn { border: none; background: transparent; color: var(--deep); font-weight: 800; font-size: 0.94rem; padding: 0.58rem 1.25rem; border-radius: 999px; cursor: pointer; }
+    .guide-subtab-btn:hover { background: var(--success-soft); }
+    .guide-subtab-btn.active { background: var(--deep); color: var(--accent); }
+    .guide-panel { display: none; }
+    .guide-panel.active { display: block; }
+
+    header {
+      background: linear-gradient(135deg, #06402B 0%, #1d4d08 55%, #265806 100%);
+      color: #ffffff; padding: 3.5rem 5% 3rem; text-align: center; border-bottom: 4px solid var(--primary-light);
+    }
+    .badge { display: inline-block; background: rgba(225,172,0,0.18); border: 1px solid var(--accent); color: #fde68a; padding: 0.32rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 1rem; }
+    header h1 { font-size: clamp(1.9rem, 4.5vw, 3.05rem); line-height: 1.2; max-width: 820px; margin: 0 auto 1rem; }
+    header p { font-size: 1.05rem; max-width: 720px; margin: 0 auto 1.5rem; color: #e6f0da; }
+    .hero-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.65rem; }
+    .btn-gold { background: var(--accent); color: var(--deep); border: none; cursor: pointer; font-weight: 800; padding: 0.72rem 1.35rem; border-radius: 10px; font-size: 0.95rem; }
+    .btn-gold:hover { background: #f0bc14; }
+    .btn-outline-light { background: rgba(255,255,255,0.1); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.4); cursor: pointer; font-weight: 700; padding: 0.72rem 1.3rem; border-radius: 10px; font-size: 0.95rem; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 860px; margin: 1rem auto 0; }
+    .stat-card { background: rgba(6,64,43,0.55); border: 1px solid rgba(159,170,83,0.55); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem; }
+    .stat-card strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    .stat-card span { font-size: 0.85rem; color: #e6f0da; }
+
+    section { max-width: 1120px; margin: 0 auto; padding: 2.75rem 5%; }
+    .section-title { font-size: 1.82rem; color: var(--deep); margin-bottom: 0.4rem; display: inline-block; border-bottom: 3px solid var(--accent); padding-bottom: 0.15rem; }
+    .section-sub { color: var(--muted); margin-top: 0.65rem; margin-bottom: 1.75rem; max-width: 760px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+    .card h3 { color: var(--deep); margin-bottom: 0.5rem; font-size: 1.15rem; }
+
+    .lab-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.75rem; background: var(--surface); border: 2px solid var(--deep); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .lab-mode-btn { padding: 0.7rem; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--deep); font-weight: 800; cursor: pointer; }
+    .lab-mode-btn.active { background: var(--deep); color: var(--accent); border-color: var(--deep); }
+    .lab-control { margin-bottom: 1.15rem; }
+    .lab-control label { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 700; font-size: 0.92rem; color: var(--deep); margin-bottom: 0.35rem; }
+    .lab-meter-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: grid; gap: 1rem; }
+    .status-pill { display: inline-block; padding: 0.32rem 0.9rem; border-radius: 999px; font-weight: 800; font-size: 0.88rem; width: fit-content; }
+    .status-safe { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+    .status-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+    .status-risk { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+    .bar-track { width: 100%; height: 14px; background: #dce3d1; border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+    .bar-fill { height: 100%; width: 20%; background: var(--success); border-radius: 999px; transition: width 0.3s ease, background 0.3s ease; }
+
+    .shop-grid { max-width: 680px; margin: 0 auto; background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+    .price-tag { font-size: 2.1rem; font-weight: 800; color: var(--deep); margin: 0.5rem 0; }
+    .price-tag span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .shop-controls { margin: 1.2rem 0; display: grid; gap: 0.9rem; }
+    .shop-controls label, .calc-controls label { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 700; font-size: 0.9rem; color: var(--deep); margin-bottom: 0.35rem; }
+    .shop-controls select, .shop-controls input, .calc-controls input[type="number"] { width: 100%; padding: 0.65rem 0.75rem; border: 1.5px solid var(--primary-light); border-radius: 8px; font-size: 0.95rem; background: #ffffff; color: var(--text); }
+    .calc-controls input[type="number"] { margin-bottom: 0.95rem; }
+    .buy-btn { width: 100%; background: var(--accent); color: var(--deep); border: 2px solid var(--deep); padding: 0.92rem 1.25rem; border-radius: 10px; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+    .buy-btn:hover { background: #f0bc14; }
+    .order-msg { display: none; margin-top: 1rem; background: var(--accent-soft); border: 2px solid var(--accent); color: var(--deep); padding: 0.9rem 1rem; border-radius: 10px; font-size: 0.92rem; font-weight: 700; }
+
+    .pouch-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; align-items: center; }
+    @media (max-width: 820px) { .pouch-layout { grid-template-columns: 1fr; } }
+    .diagram-card { background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
+    .ribbon-visual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
+    .pouch-slot { border-radius: 10px; padding: 0.9rem 0.6rem; text-align: center; font-weight: 800; font-size: 0.85rem; border: 2px solid var(--deep); }
+    .pouch-slot.silica { background: var(--success-soft); color: var(--deep); }
+    .pouch-slot.cinnamon { background: var(--accent-soft); border-color: var(--accent); color: var(--primary); }
+    .pouch-cards { display: grid; gap: 1rem; }
+    .pouch-card { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--deep); border-radius: var(--radius); padding: 1.25rem 1.35rem; box-shadow: var(--shadow); }
+    .pouch-card.cinnamon { border-left-color: var(--accent); background: #fffdf7; }
+    .pouch-card h3 { font-size: 1.1rem; color: var(--deep); margin-bottom: 0.35rem; }
+
+    .layers-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 780px) { .layers-wrapper { grid-template-columns: 1fr; } }
+    .layer-btn { width: 100%; text-align: left; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 0.85rem; cursor: pointer; }
+    .layer-btn.active { border-color: var(--deep); border-left: 6px solid var(--accent); background: var(--deep); color: #ffffff; }
+    .layer-btn strong { display: block; color: var(--deep); font-size: 1.05rem; }
+    .layer-btn.active strong { color: var(--accent); }
+    .layer-btn span { font-size: 0.88rem; color: var(--muted); }
+    .layer-btn.active span { color: #e6f0da; }
+    .layer-detail { background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
+    .layer-detail ul { margin-top: 0.85rem; padding-left: 1.25rem; }
+    .layer-detail li { margin-bottom: 0.55rem; }
+
+    .calc-box { background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.75rem; align-items: start; }
+    @media (max-width: 820px) { .calc-box { grid-template-columns: 1fr; } }
+    .grain-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.15rem; }
+    .grain-pill { border: 1.5px solid var(--border); background: var(--bg); color: var(--deep); padding: 0.42rem 0.88rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .grain-pill.active { background: var(--deep); color: var(--accent); border-color: var(--deep); }
+    input[type="range"] { width: 100%; accent-color: var(--deep); margin-bottom: 0.5rem; }
+    .metric-grid { display: grid; gap: 0.9rem; }
+    .metric { background: var(--bg); border-radius: 12px; padding: 1rem 1.2rem; border: 1px solid var(--border); border-left: 5px solid var(--primary); }
+    .metric.accent { background: var(--deep); border-color: var(--deep); border-left: 5px solid var(--accent); }
+    .metric small { display: block; color: var(--muted); font-weight: 700; font-size: 0.82rem; }
+    .metric.accent small { color: #e4eed8; }
+    .metric strong { font-size: 1.65rem; color: var(--deep); font-weight: 800; }
+    .metric.accent strong { color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.93rem; vertical-align: top; }
+    th { background: var(--deep); color: var(--accent); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .tag-bad { display: inline-block; background: var(--danger-soft); color: var(--danger); padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .tag-good { display: inline-block; background: var(--deep); color: var(--accent); padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.25rem; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 1.35rem; display: flex; gap: 1rem; align-items: flex-start; box-shadow: var(--shadow); }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--deep); font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--deep); }
+
+    .faq-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; }
+    .faq-item.open { border-color: var(--primary); }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 1rem 1.25rem; font-size: 1rem; font-weight: 700; color: var(--deep); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .faq-q span { color: var(--accent); font-size: 1.3rem; font-weight: 800; flex-shrink: 0; }
+    .faq-a { display: none; padding: 0 1.25rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-num { display: inline-block; min-width: 1.9rem; color: var(--primary); }
+
+    .present-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, #06402B 0%, #163b0b 60%, #265806 100%); color: #ffffff; flex-direction: column; justify-content: space-between; padding: 1.5rem 4%; }
+    .present-overlay.active { display: flex; }
+    .present-topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(225,172,0,0.45); padding-bottom: 0.85rem; }
+    .present-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem; color: var(--accent); }
+    .present-controls-top { display: flex; gap: 0.6rem; align-items: center; }
+    .present-btn { background: rgba(255,255,255,0.12); border: 1.5px solid rgba(225,172,0,0.6); color: #ffffff; padding: 0.45rem 0.95rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .present-btn:hover { background: var(--accent); color: var(--deep); }
+    .present-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; overflow-y: auto; }
+    .slide { display: none; max-width: 980px; width: 100%; background: rgba(255,255,255,0.06); border: 2px solid rgba(225,172,0,0.45); border-radius: 18px; padding: 2.5rem 3rem; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .slide.active { display: block; }
+    .slide-kicker { display: inline-block; background: var(--accent); color: var(--deep); font-weight: 800; font-size: 0.78rem; padding: 0.22rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .slide h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); color: #ffffff; line-height: 1.2; margin-bottom: 0.9rem; }
+    .slide p.lead { font-size: 1.15rem; color: #e6f0da; margin-bottom: 1.5rem; max-width: 780px; }
+    .slide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
+    .slide-card { background: rgba(6,64,43,0.65); border: 1px solid rgba(159,170,83,0.6); border-top: 4px solid var(--accent); border-radius: 12px; padding: 1.25rem; }
+    .slide-card h3 { color: var(--accent); font-size: 1.08rem; margin-bottom: 0.45rem; }
+    .slide-card p { font-size: 0.95rem; color: #edf2e6; }
+    .present-bottombar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.9rem; gap: 1rem; }
+    .present-progress { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+    .present-dots { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .present-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.28); border: none; cursor: pointer; }
+    .present-dot.active { background: var(--accent); transform: scale(1.2); }
+
+    footer { background: var(--deep); color: #e6f0da; text-align: center; padding: 2rem 5%; margin-top: 3rem; font-size: 0.9rem; border-top: 4px solid var(--accent); }
+    footer strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand-menu-wrap" id="brandMenuWrap">
+      <button type="button" class="brand-btn" id="brandToggleBtn" aria-expanded="false">
+        <span>🌾 QuiltGuard</span>
+        <span class="brand-badge">Gen-2</span>
+        <span class="brand-caret">▾</span>
+      </button>
+      <div class="brand-dropdown" id="brandDropdown" role="menu">
+        <button type="button" class="dropdown-action-btn" id="ddHomeBtn"><span data-i18n="ddHome"></span></button>
+        <button type="button" class="dropdown-action-btn primary" id="ddQuickOrderBtn"><span data-i18n="ddOrder"></span></button>
+        <button type="button" class="dropdown-action-btn" id="ddFarmersGuideBtn"><span data-i18n="ddGuide"></span></button>
+        <button type="button" class="dropdown-action-btn" id="ddLabBtn"><span data-i18n="ddLab"></span></button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-links">
+        <button type="button" class="nav-tab-link nav-active-tab" id="tabBtnHome" data-i18n="navHome"></button>
+        <button type="button" class="nav-tab-link" id="tabBtnLab"><span data-i18n="navLab"></span></button>
+        <button type="button" class="nav-tab-link" id="tabBtnGuide" data-i18n="navGuide"></button>
+        <a href="#problem" class="home-section-link" data-section="problem" data-i18n="navProblem"></a>
+        <a href="#architecture" class="home-section-link" data-section="architecture" data-i18n="navArch"></a>
+        <a href="#compare" class="home-section-link" data-section="compare" data-i18n="navCompare"></a>
+        <a href="#faq" class="home-section-link" data-section="faq" data-i18n="navFaq"></a>
+        <button type="button" class="nav-present-btn" id="navPresentBtn" data-i18n="navPresent"></button>
+        <button type="button" class="nav-shop-btn" id="navShopBtn" data-i18n="navShop"></button>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== TAB 1: HOME ==================== -->
+  <div id="tab-home" class="tab-view active">
+    <header id="home">
+      <div class="badge" data-i18n="heroBadge"></div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroSub"></p>
+
+      <div class="hero-btns">
+        <button type="button" class="btn-gold" id="heroCtaPrimary" data-i18n="heroCta"></button>
+        <button type="button" class="btn-outline-light" id="heroLabBtn" data-i18n="heroLab"></button>
+        <button type="button" class="btn-outline-light" id="heroPresentBtn" data-i18n="heroPresent"></button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card"><strong>50 kg</strong><span data-i18n="stat1"></span></div>
+        <div class="stat-card"><strong>6 (3 + 3)</strong><span data-i18n="stat2"></span></div>
+        <div class="stat-card"><strong>1.0–1.1 kg</strong><span data-i18n="stat3"></span></div>
+        <div class="stat-card"><strong>₹180–₹330</strong><span data-i18n="stat4"></span></div>
+      </div>
+    </header>
+
+    <section id="shop">
+      <h2 class="section-title" data-i18n="shopTitle"></h2>
+      <p class="section-sub" data-i18n="shopSub"></p>
+
+      <div class="shop-grid">
+        <div>
+          <span class="tag-good" data-i18n="inStock"></span>
+          <h3 style="font-size:1.5rem;color:var(--deep);margin-top:0.35rem;" data-i18n="prodName"></h3>
+          <p style="color:var(--muted);font-size:0.94rem;margin-top:0.3rem;" data-i18n="prodDesc"></p>
+
+          <div class="price-tag"><span id="shopPrice">₹290</span> <span data-i18n="perSack"></span></div>
+
+          <div class="shop-controls">
+            <div>
+              <label for="packType" data-i18n="packLabel"></label>
+              <select id="packType">
+                <option value="290" data-key="optProto"></option>
+                <option value="220" data-key="optBulk"></option>
+              </select>
+            </div>
+            <div>
+              <label for="qty" data-i18n="qtyLabel"></label>
+              <input type="number" id="qty" min="1" max="500" value="1" />
+            </div>
+          </div>
+
+          <div style="background:var(--success-soft);border:1px solid var(--primary-light);border-radius:10px;padding:0.85rem 1rem;margin-bottom:1.1rem;font-size:0.93rem;color:var(--deep);">
+            <strong data-i18n="summaryLabel"></strong> <span id="summaryText"></span>
+          </div>
+
+          <button type="button" class="buy-btn" id="buyBtn" data-i18n="buyBtn"></button>
+          <div class="order-msg" id="orderMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <h2 class="section-title" data-i18n="probTitle"></h2>
+      <p class="section-sub" data-i18n="probSub"></p>
+      <div class="grid-3" id="problemGrid"></div>
+    </section>
+
+    <section id="architecture">
+      <h2 class="section-title" data-i18n="archTitle"></h2>
+      <p class="section-sub" data-i18n="archSub"></p>
+      <div class="layers-wrapper">
+        <div id="layerButtons"></div>
+        <div class="layer-detail" id="layerDetail"></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="section-title" data-i18n="cmpTitle"></h2>
+      <p class="section-sub" data-i18n="cmpSub"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th1"></th>
+              <th data-i18n="th2"></th>
+              <th data-i18n="th3"></th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title" data-i18n="faqTitle"></h2>
+      <p class="section-sub" data-i18n="faqSub"></p>
+      <div id="faqList"></div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2: ANTI-FUNGAL LAB ==================== -->
+  <div id="tab-lab" class="tab-view">
+    <section>
+      <h2 class="section-title"><span data-i18n="labTitle"></span></h2>
+      <p class="section-sub" data-i18n="labSub"></p>
+
+      <div class="lab-grid">
+        <div>
+          <div class="lab-mode-toggle">
+            <button type="button" class="lab-mode-btn active" data-mode="quiltguard" data-i18n="labQG"></button>
+            <button type="button" class="lab-mode-btn" data-mode="ordinary" data-i18n="labOrd"></button>
+          </div>
+
+          <div class="lab-control">
+            <label for="labMoisture"><span data-i18n="labMoist"></span> <span id="labMoistureVal">13%</span></label>
+            <input type="range" id="labMoisture" min="10" max="20" step="0.5" value="13" />
+          </div>
+          <div class="lab-control">
+            <label for="labHumidity"><span data-i18n="labHum"></span> <span id="labHumidityVal">75%</span></label>
+            <input type="range" id="labHumidity" min="35" max="95" value="75" />
+          </div>
+          <div class="lab-control">
+            <label for="labDays"><span data-i18n="labDur"></span> <span id="labDaysVal">90</span></label>
+            <input type="range" id="labDays" min="15" max="180" step="15" value="90" />
+          </div>
+
+          <div class="card" style="background:var(--accent-soft); border-top-color:var(--accent); box-shadow:none;">
+            <h3 style="font-size:1rem;" data-i18n="howTitle"></h3>
+            <p style="font-size:0.9rem; color:var(--muted);" data-i18n="howBody"></p>
+          </div>
+        </div>
+
+        <div class="lab-meter-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <strong style="color:var(--deep); font-size:1.1rem;" data-i18n="statusTitle"></strong>
+            <span class="status-pill status-safe" id="labStatusPill"></span>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">
+              <span data-i18n="riskLbl"></span>
+              <span id="labRiskScore">18 / 100</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="labRiskBar"></div></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">
+              <span data-i18n="silicaLbl"></span>
+              <span id="labSilicaLoad">34%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="labSilicaBar" style="background:var(--primary);"></div></div>
+          </div>
+
+          <div class="metric" style="background:var(--surface);">
+            <small data-i18n="recLbl"></small>
+            <p id="labAdvice" style="font-size:0.93rem; color:var(--text); margin-top:0.25rem; font-weight:600;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: FARMERS GUIDE ==================== -->
+  <div id="tab-guide" class="tab-view">
+    <div class="guide-subtabs-wrap">
+      <div class="guide-subtabs">
+        <button type="button" class="guide-subtab-btn active" data-panel="pouch" data-i18n="gtPouch"></button>
+        <button type="button" class="guide-subtab-btn" data-panel="steps" data-i18n="gtSteps"></button>
+        <button type="button" class="guide-subtab-btn" data-panel="calc" data-i18n="gtCalc"></button>
+      </div>
+    </div>
+
+    <section id="panel-pouch" class="guide-panel active">
+      <h2 class="section-title" data-i18n="pouchTitle"></h2>
+      <p class="section-sub" data-i18n="pouchSub"></p>
+
+      <div class="pouch-layout">
+        <div class="diagram-card">
+          <h3 style="color:var(--deep);margin-bottom:0.4rem;" data-i18n="ribbonTitle"></h3>
+          <p style="font-size:0.88rem;color:var(--muted);" data-i18n="ribbonSub"></p>
+          <div class="ribbon-visual" id="ribbonVisual"></div>
+        </div>
+
+        <div class="pouch-cards">
+          <div class="pouch-card">
+            <h3 data-i18n="pc1h"></h3>
+            <p data-i18n="pc1p"></p>
+          </div>
+          <div class="pouch-card cinnamon">
+            <h3 data-i18n="pc2h"></h3>
+            <p data-i18n="pc2p"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-steps" class="guide-panel">
+      <h2 class="section-title" data-i18n="stepsTitle"></h2>
+      <p class="section-sub" data-i18n="stepsSub"></p>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </section>
+
+    <section id="panel-calc" class="guide-panel">
+      <h2 class="section-title" data-i18n="calcTitle"></h2>
+      <p class="section-sub" data-i18n="calcSub"></p>
+
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div class="grain-pills">
+            <button type="button" class="grain-pill active" data-price="28" data-i18n="gWheat"></button>
+            <button type="button" class="grain-pill" data-price="42" data-i18n="gRice"></button>
+            <button type="button" class="grain-pill" data-price="35" data-i18n="gMillet"></button>
+          </div>
+
+          <label for="calcSacks"><span data-i18n="calcSacksLbl"></span> <span id="calcSacksVal">10</span></label>
+          <input type="range" id="calcSacks" min="1" max="100" value="10" />
+
+          <label for="calcPrice" data-i18n="calcPriceLbl"></label>
+          <input type="number" id="calcPrice" value="28" min="5" max="200" />
+
+          <label for="calcLoss"><span data-i18n="calcLossLbl"></span> <span id="calcLossVal">12%</span></label>
+          <input type="range" id="calcLoss" min="2" max="30" value="12" />
+
+          <label for="calcCost" data-i18n="calcCostLbl"></label>
+          <input type="number" id="calcCost" value="290" min="50" max="1000" />
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric"><small data-i18n="mTotal"></small><strong id="mTotalKg">500 kg</strong></div>
+          <div class="metric"><small data-i18n="mSaved"></small><strong id="mSavedKg">54 kg</strong></div>
+          <div class="metric accent"><small data-i18n="mValue"></small><strong id="mSavedMoney">₹1,512</strong></div>
+          <div class="metric"><small data-i18n="mCost"></small><strong id="mCostTotal">₹2,900</strong></div>
+          <div class="metric accent"><small data-i18n="mPayback"></small><strong id="mPaybackVal">1.9</strong></div>
+          <div class="metric"><small data-i18n="mNet"></small><strong id="mNetVal">₹3,148</strong></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PRESENTATION MODE ==================== -->
+  <div class="present-overlay" id="presentOverlay" aria-hidden="true">
+    <div class="present-topbar">
+      <div class="present-brand"><span data-i18n="presBrand"></span></div>
+      <div class="present-controls-top">
+        <button type="button" class="present-btn" id="fullscreenBtn" data-i18n="presFs"></button>
+        <button type="button" class="present-btn" id="closePresentBtn" data-i18n="presExit"></button>
+      </div>
+    </div>
+
+    <div class="present-stage" id="presentStage"></div>
+
+    <div class="present-bottombar">
+      <button type="button" class="present-btn" id="prevSlideBtn" data-i18n="presPrev"></button>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span class="present-progress" id="presentProgress"></span>
+        <div class="present-dots" id="presentDots"></div>
+      </div>
+      <button type="button" class="present-btn" id="nextSlideBtn" data-i18n="presNext"></button>
+    </div>
+  </div>
+
+  <footer data-i18n="footer"></footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ======================= TRANSLATIONS ======================= */
+      const T = {
+        /* -------------------------------- ENGLISH -------------------------------- */
+        en: {
+          ddHome: "QuiltGuard Home", ddOrder: "Quick Order", ddGuide: "Farmers Guide", ddLab: "Anti-Fungal Lab",
+          navHome: "Home", navLab: "Anti-Fungal Lab", navGuide: "Farmers Guide",
+          navProblem: "Problem", navArch: "3-Layer", navCompare: "Compare", navFaq: "FAQ",
+          navPresent: "Present", navShop: "Shop",
+
+          heroBadge: "Food Preservation & Post-Harvest Storage · By Mihir & Aarav",
+          heroTitle: "QuiltGuard: Modular 50 kg Agricultural Grain Storage Sack",
+          heroSub: "A lightweight, chemical-free, multi-season bori designed to protect wheat, rice, and millets from rats, insects, trapped moisture, and mold—without expensive silos.",
+          heroCta: "Quick Order", heroLab: "Open Anti-Fungal Lab", heroPresent: "Presentation Mode",
+          stat1: "Standard Bori Capacity", stat2: "Silica + Cinnamon Pouches", stat3: "Empty Sack Weight", stat4: "Bulk to Prototype Cost",
+
+          shopTitle: "Shop QuiltGuard",
+          shopSub: "Order the Gen-2 Engineered Edition 50 kg modular grain storage sack—built for farms, godowns, and home storage.",
+          inStock: "In Stock (Demo Store)",
+          prodName: "QuiltGuard 50 kg Modular Sack (Gen-2)",
+          prodDesc: "Includes: Bite-resistant outer woven sack + airtight food-grade inner liner + removable 6-pouch quilted ribbon (3 silica gel + 3 dry cinnamon).",
+          perSack: "/ per sack (estimate)",
+          packLabel: "Select Edition / Pack",
+          optProto: "Virar/Vasai Prototype Unit (₹290 / sack)",
+          optBulk: "Bulk Factory Scale Pack (₹220 / sack)",
+          qtyLabel: "Quantity (50 kg Sacks)",
+          summaryLabel: "Order Summary:",
+          summaryFmt: "{n} sack(s) ({kg} kg capacity) · Total: ₹{total}",
+          buyBtn: "Buy Now",
+          orderFmt: "Demo order confirmed for {n} QuiltGuard sack(s) (₹{total}). No payment was charged.",
+
+          probTitle: "The Problem We Are Solving",
+          probSub: "Small and marginal farmers lose significant harvested grain to pests, dampness, and mold—often forcing them to panic-sell right after harvest when market prices are lowest.",
+          problems: [
+            ["Ordinary Woven Sacks (Boris)", "Cheap and lightweight, but thin woven plastic lets rats chew through easily, sharp iron hooks rip holes, and humid air passes straight into the grain."],
+            ["Rigid Metal Drums & Silos", "Effective against pests, but heavy, bulky, expensive, hard to move on farm carts or trucks, and take up permanent floor space."],
+            ["Chemical Sprays & Fumigants", "Can leave unwanted chemical residues in food grain and require careful handling that small farming households often want to avoid."]
+          ],
+
+          archTitle: "Core Innovation: Modular 3-Layer Blueprint",
+          archSub: "Instead of permanently gluing layers together, QuiltGuard separates protection into three replaceable, cleanable parts. Click each layer to inspect how it works.",
+          layers: [
+            { title: "Part 1: Heavy-Duty Woven Outer Sack", short: "Physical armor against rats, rough handling & slipping",
+              desc: "Physical armor against rodents, rough handling, and stacking stress.",
+              points: ["Extra-thick, tightly woven fabric resists rat chewing and tears.", "Reinforced side grab loops eliminate sharp iron bori hooks.", "Coarse anti-slip exterior keeps stacked sacks stable.", "Double-stitched bottom corners handle full 50 kg loads."] },
+            { title: "Part 2: Airtight Food-Grade Inner Liner", short: "Blocks humid air, water vapor & storage insects",
+              desc: "Hermetic barrier that locks out humid air and storage bugs.",
+              points: ["Food-grade plastic prevents moisture vapor from reaching dry grain.", "Nested fold-and-roll top closure clamps tightly with the outer sack.", "Integrated screw-cap spout allows small daily pours.", "Separates cleanly for washing or replacement."] },
+            { title: "Part 3: Removable Quilted Desiccant Ribbon", short: "Active moisture control inside a sealed sack",
+              desc: "Active chemical-free moisture and mold defense suspended inside the grain column.",
+              points: ["3 × non-toxic silica gel pouches absorb residual dampness.", "3 × dry cinnamon pouches deter mold and storage insects naturally.", "Unclips easily between seasons for sun-drying or low-heat regeneration.", "Safe for wheat, rice, pulses, and millets."] }
+          ],
+
+          cmpTitle: "Ordinary Market Bori vs. QuiltGuard",
+          cmpSub: "Every feature addresses a real failure mode inside farms, trucks, godowns, and everyday homes.",
+          th1: "Everyday Storage Problem", th2: "Ordinary Market Sack (Bori)", th3: "How QuiltGuard Solves It",
+          tagRisk: "Risk", tagSolved: "Solved",
+          compare: [
+            ["Thin fabric & rat damage", "Thin threads tear and are easy for rats to chew through.", "Extra-thick tightly woven outer sack with double-stitched bottom corners."],
+            ["Humid air & insects", "Air and grain beetles pass through woven gaps.", "Separate airtight food-grade inner plastic liner seals out humidity and bugs."],
+            ["Trapped dampness & mold", "Remaining dampness stays trapped and causes mold.", "Removable 6-pouch quilted ribbon (silica gel + dry cinnamon) absorbs residual moisture and deters mold."],
+            ["Sharp iron hooks", "Bori hooks punch holes straight through the sack.", "Reinforced side grab loops allow safe lifting without hooks."],
+            ["Slippery stacked sacks", "Smooth sacks slide when stacked in trucks or rooms.", "Coarse anti-slip textured exterior gives natural stacking grip."],
+            ["Daily kitchen access", "Untying the whole sack lets humid air rush inside repeatedly.", "Screw-cap spout lets families pour small portions with minimal air exchange."]
+          ],
+
+          faqTitle: "Frequently Asked Questions",
+          faqSub: "15 quick answers about cost, design, materials, safe use and honest limits.",
+          faq: [
+            ["How much does one 50 kg QuiltGuard sack cost?", "Roughly ₹250–₹330 for a prototype unit (built locally in Virar/Vasai) and ₹180–₹250 at bulk factory scale. Ten prototype sacks (500 kg) cost about ₹2,500–₹3,300. Because one unit is designed to last 3–5+ seasons, the effective cost is roughly ₹55 per season for 50 kg of protected storage (for example, ~₹220 spread over 4 seasons). These are practical estimates, not guaranteed quotes—actual cost depends on supplier rates, order size and stitching labour."],
+            ["How is the outer sack different from a normal market bori?", "A normal bori is a thin, single-use woven bag that rips easily and lets rats chew through. QuiltGuard uses an extra-thick, tightly woven heavy-duty outer sack with double-stitched reinforced bottom corners, an anti-slip textured weave and stitched side grab loops—paired with an airtight inner liner and a moisture-absorbing ribbon."],
+            ["Why keep the traditional bori shape instead of a boxy bag?", "A tall, flexible 50 kg sack stacks cleanly on farm trucks and warehouse pallets, folds flat when empty, costs far less to stitch, and rolls down tight at the top for a true airtight seal."],
+            ["If the parts are not glued together, can pests or dust slip between the layers?", "No. The outer sack fits snugly around the inner liner, and both are gathered and folded down together in a tight nested roll-top seal that is clamped with a heavy-duty strap or cord. The grain and the desiccant ribbon stay sealed inside the inner liner."],
+            ["Why silica gel for Version 1 instead of bentonite clay and biochar?", "Bentonite clay and biochar fit the farming theme well, but clean, consistent bulk supply is hard to find right now. Non-toxic silica gel is readily available in bulk, easy to test, and can be recharged with dry heat—so a reliable 50 kg prototype can be built within two weeks. Clay and biochar stay on the roadmap as an organic, soil-friendly Version 2 fill."],
+            ["What happens to the sack after 3 to 5+ seasons?", "Because the three parts are modular rather than glued together, worn-out layers can be separated cleanly. A farmer can clean, repair or replace a single part—or send the layers for reuse or recycling—instead of throwing away the whole unit."],
+            ["Does QuiltGuard make grain last forever?", "No. Keeping grain dry, sealed and away from pests and mold helps protect it for many months—often up to a year or more under good storage conditions—but grain is still a natural product. Over a long time, aging can slowly change freshness, aroma or cooking time, so use older grain first (first-in, first-out)."],
+            ["Do I still need to dry my grain before filling the sack?", "Yes—proper drying always comes first. QuiltGuard protects already-dried grain from outside moisture, bugs and rodents; it is not a substitute for drying wet grain after harvest. Aim for roughly 12–13% moisture or less before filling."],
+            ["What is the moisture-check strip for?", "A small colour-changing moisture indicator strip sits near the top neck of the inner liner. It lets you confirm before sealing that the grain is dry enough, so you never trap damp grain by mistake."],
+            ["How do I take out grain for daily cooking without spoiling the rest?", "Use the screw-cap spout on the inner liner to pour out a few kilograms at a time, then screw it shut immediately. This avoids untying the whole sack and letting humid air rush in again and again."],
+            ["How do I recharge the silica gel ribbon between seasons?", "After the storage cycle, empty the remaining grain, unclip the quilted ribbon from the top inner rim, and re-dry it using dry heat for the next season. Then clean the outer and inner sacks and fold them flat for storage. The ribbon is designed to be reused across multiple seasons."],
+            ["Is the silica gel safe? Can it mix with my grain?", "The beads are sealed inside double-stitched pockets lined with fine food-safe filter cloth (similar to tea-bag mesh), so they stay strictly separate from the grain. Only non-toxic, indicator-free silica gel is used—colour-changing types that contain cobalt chloride are avoided."],
+            ["Why is mold such a serious problem for stored grain?", "When dampness gets trapped in stored grain, mold can grow and produce aflatoxin—a dangerous toxin linked to serious liver health risks. Keeping grain dry and sealed is therefore a food-safety issue as well as a way to avoid losses."],
+            ["Why do prototype and bulk costs differ so much?", "A single prototype uses locally bought parts: thick food-grade liners, fine-mesh cloth stitched by a local tailor, and small packs of spouts and strips. At factory scale, outer sacks, specialty oxygen-blocking liners and quilted ribbons are mass-produced—though factories usually need high minimum orders (often 500–5,000 pieces) and 2–3 week production runs, which makes in-between batches of 50–100 units hard to get quickly."],
+            ["How do the dry cinnamon pouches help?", "Dry cinnamon bark contains natural aromatic compounds (like cinnamaldehyde) that help inhibit fungal spore growth and deter common grain insects inside a sealed, low-moisture environment—without chemical sprays or fumigant residues."]
+          ],
+
+          labTitle: "Anti-Fungal Protection Lab",
+          labSub: "Simulate real storage conditions inside a 50 kg sack and compare how <strong>QuiltGuard</strong> (airtight liner + silica gel + cinnamon bark) suppresses mold risk compared to an <strong>Ordinary Bori</strong>.",
+          labQG: "QuiltGuard (Gen-2)", labOrd: "Ordinary Bori",
+          labMoist: "Initial Grain Moisture", labHum: "Room / Monsoon Humidity", labDur: "Storage Duration", daysUnit: "days",
+          howTitle: "How Our Dual Anti-Fungal System Works",
+          howBody: "<strong>1. Moisture Starvation:</strong> 3 silica gel pouches pull residual vapor inside the sealed liner so fungi lack the water needed to germinate.<br><strong>2. Botanical Barrier:</strong> 3 dry cinnamon pouches release natural aromatics that deter mold and storage beetles without chemical residues.",
+          statusTitle: "Simulated Storage Status",
+          pillLow: "Low Mold Risk", pillMod: "Moderate Mold Risk", pillHigh: "High Mold Risk",
+          riskLbl: "Mold Growth Risk Score", silicaLbl: "Silica Gel Moisture Load", naText: "N/A (No Desiccant)",
+          recLbl: "Lab Recommendation",
+          advQGlow: "Safe storage window. Airtight liner + silica + cinnamon ribbon are keeping fungal activity suppressed.",
+          advOrdLow: "Conditions are mild enough for short-term storage, but humidity spikes can quickly change this.",
+          advQGmod: "Grain moisture is slightly elevated. Re-dry silica pouches before extending storage past {d} days.",
+          advOrdMod: "High chance of damp spots and beetle activity. Consider switching to a sealed liner with desiccants.",
+          advQGhigh: "Sun-dry grain below 13% moisture first! Even QuiltGuard needs pre-dried grain for maximum protection.",
+          advOrdHigh: "Severe spoilage risk! Ordinary woven sacks allow monsoon humidity straight into the grain.",
+
+          gtPouch: "6-Pouch Ribbon", gtSteps: "How to Use (5 Steps)", gtCalc: "Savings Calculator",
+          pouchTitle: "Removable 6-Pouch Quilted Ribbon",
+          pouchSub: "Hangs vertically inside the sealed inner liner so moisture is pulled from top, middle, and bottom of the 50 kg grain column.",
+          ribbonTitle: "Ribbon Layout (Alternating)",
+          ribbonSub: "Unclips easily for sun-drying or oven regeneration between harvests.",
+          pouchN: "Pouch {n}", silicaName: "Silica Gel", cinnName: "Cinnamon",
+          pc1h: "3 × Food-Safe Silica Gel Pouches",
+          pc1p: "Non-toxic, indicator-free beads trap residual humidity inside the airtight liner to prevent condensation and clumping.",
+          pc2h: "3 × Dry Cinnamon Bark Pouches",
+          pc2p: "Natural aromatic compounds help deter fungal mold and storage insects without chemical sprays or fumigant residues.",
+          stepsTitle: "How to Use QuiltGuard (5 Steps)",
+          stepsSub: "Follow this quick routine every harvest season to maximize grain shelf life.",
+          steps: [
+            ["Dry Your Grain", "Sun-dry wheat, rice, or millet to safe storage moisture (roughly 12–13% or less) before filling."],
+            ["Insert Inner Liner", "Place the clean, dry food-grade liner inside the heavy-duty outer woven sack."],
+            ["Fill & Hang Ribbon", "Pour up to 50 kg of grain and clip the 6-pouch quilted ribbon inside."],
+            ["Roll & Clamp Top", "Push out excess air, fold both layers down together, and clamp tightly."],
+            ["Pour & Recharge", "Use the screw-cap spout for small portions. Re-dry silica pouches between seasons."]
+          ],
+          calcTitle: "Grain Savings Calculator",
+          calcSub: "Estimate how much grain and money you can save per season by switching from ordinary boris to QuiltGuard, and how quickly the sacks pay for themselves.",
+          gWheat: "Wheat (₹28/kg)", gRice: "Rice (₹42/kg)", gMillet: "Millet (₹35/kg)",
+          calcSacksLbl: "Number of 50 kg Sacks", calcPriceLbl: "Market Price (₹ per kg)", calcLossLbl: "Typical Ordinary Loss (%)",
+          calcCostLbl: "QuiltGuard Cost (₹ per sack)",
+          mTotal: "Total Grain Stored", mSaved: "Estimated Grain Saved", mValue: "Estimated Value Protected / Season",
+          mCost: "Total QuiltGuard Investment", mPayback: "Payback Period", mNet: "Net Gain over 4 Seasons", seasonsUnit: "seasons",
+
+          presBrand: "QuiltGuard Pitch Deck", presFs: "Fullscreen", presExit: "Exit (Esc)",
+          presPrev: "← Previous", presNext: "Next →", slideFmt: "Slide {a} / {b}", slideWord: "Slide",
+          slides: [
+            { k: "Overview", h: "QuiltGuard: Modular 50 kg Grain Storage Sack", lead: "A lightweight, chemical-free, multi-season bori designed by Mihir & Aarav to protect wheat, rice, and millets from rats, insects, moisture, and mold.",
+              c: [["50 kg Capacity", "Standard agricultural bori size that stacks cleanly on trucks and pallets."], ["1.0–1.1 kg Empty", "Lightweight and folds flat when empty—unlike bulky metal drums."], ["₹180–₹330 Cost", "Affordable range from bulk factory scale to local prototype."]] },
+            { k: "The Problem", h: "Why Small Farmers Lose Harvested Grain", lead: "Post-harvest losses force farmers to panic-sell right after harvest when market prices are at their lowest.",
+              c: [["Ordinary Boris", "Rats chew through thin weave, hooks rip holes, and humid air enters freely."], ["Metal Silos", "Effective, but heavy, expensive, and occupy permanent floor space."], ["Chemical Sprays", "Can leave unwanted chemical residues in household food grain."]] },
+            { k: "Modular Design", h: "3-Layer Replaceable Architecture", lead: "Three separate, cleanable parts—never permanently glued together.",
+              c: [["1. Woven Outer Sack", "Bite-resistant armor with double-stitched corners, anti-slip texture, and side grab loops."], ["2. Airtight Inner Liner", "Food-grade barrier blocking humidity and insects, with a screw-cap pour spout."], ["3. 6-Pouch Ribbon", "3 silica gel + 3 dry cinnamon pouches suspended inside the grain column."]] },
+            { k: "Anti-Fungal Science", h: "Dual Chemical-Free Mold Defense", lead: "Stops fungal germination by combining moisture starvation with natural botanical deterrence.",
+              c: [["Silica Gel Beads", "Indicator-free, food-safe desiccant traps residual dampness inside the airtight liner."], ["Dry Cinnamon Bark", "Natural aromatic compounds help deter mold spores and storage beetles."], ["Reusable & Dryable", "Unclip the ribbon between seasons to recharge silica gel with dry heat."]] },
+            { k: "Impact", h: "Built for Real Farms, Trucks & Kitchens", lead: "Every detail solves a real-world failure mode of traditional grain sacks.",
+              c: [["Multi-Season Reuse", "Wash and replace individual layers without discarding the entire sack."], ["Zero Hook Damage", "Reinforced side loops replace destructive sharp iron bori hooks."], ["Better Farmer Income", "Store safely for months and sell when market prices recover."]] }
+          ],
+          footer: "<strong>QuiltGuard</strong> · Modular 50 kg Agricultural Grain Storage Sack · Designed by Mihir & Aarav · Built with Claude (AI by Anthropic) · Demo shop, no real orders"
+        },
+
+        /* -------------------------------- MARATHI -------------------------------- */
+        mr: {
+          ddHome: "QuiltGuard मुख्यपृष्ठ", ddOrder: "त्वरित ऑर्डर", ddGuide: "शेतकरी मार्गदर्शक", ddLab: "बुरशीविरोधी प्रयोगशाळा",
+          navHome: "मुख्यपृष्ठ", navLab: "बुरशीविरोधी प्रयोगशाळा", navGuide: "शेतकरी मार्गदर्शक",
+          navProblem: "समस्या", navArch: "३-थर", navCompare: "तुलना", navFaq: "प्रश्नोत्तरे",
+          navPresent: "सादरीकरण", navShop: "खरेदी",
+
+          heroBadge: "अन्न संरक्षण आणि काढणीनंतरची साठवण · मिहीर आणि आरव यांच्याकडून",
+          heroTitle: "QuiltGuard: मॉड्युलर ५० किलो कृषी धान्य साठवण पोते",
+          heroSub: "गहू, तांदूळ आणि भरड धान्याचे उंदीर, कीटक, साचलेला ओलावा आणि बुरशीपासून संरक्षण करणारे हलके, रसायनमुक्त, अनेक हंगाम टिकणारे पोते—महागड्या सायलोशिवाय.",
+          heroCta: "त्वरित ऑर्डर", heroLab: "बुरशीविरोधी प्रयोगशाळा उघडा", heroPresent: "सादरीकरण मोड",
+          stat1: "प्रमाणित पोत्याची क्षमता", stat2: "सिलिका + दालचिनी पाऊच", stat3: "रिकाम्या पोत्याचे वजन", stat4: "मोठ्या उत्पादनापासून प्रोटोटाइपपर्यंत किंमत",
+
+          shopTitle: "QuiltGuard खरेदी करा",
+          shopSub: "Gen-2 इंजिनिअर्ड आवृत्तीचे ५० किलो मॉड्युलर धान्य साठवण पोते मागवा—शेत, गोदाम आणि घरगुती साठवणीसाठी बनवलेले.",
+          inStock: "उपलब्ध (डेमो स्टोअर)",
+          prodName: "QuiltGuard ५० किलो मॉड्युलर पोते (Gen-2)",
+          prodDesc: "यात समाविष्ट: कुरतडण्यास प्रतिरोधक बाहेरचे विणलेले पोते + हवाबंद फूड-ग्रेड आतील लायनर + काढता येणारी ६ पाऊचची क्विल्टेड पट्टी (३ सिलिका जेल + ३ सुकी दालचिनी).",
+          perSack: "/ प्रति पोते (अंदाजे)",
+          packLabel: "आवृत्ती / पॅक निवडा",
+          optProto: "विरार/वसई प्रोटोटाइप युनिट (₹290 / पोते)",
+          optBulk: "मोठ्या कारखाना स्तरावरील पॅक (₹220 / पोते)",
+          qtyLabel: "संख्या (५० किलो पोती)",
+          summaryLabel: "ऑर्डरचा सारांश:",
+          summaryFmt: "{n} पोती ({kg} किलो क्षमता) · एकूण: ₹{total}",
+          buyBtn: "आता खरेदी करा",
+          orderFmt: "{n} QuiltGuard पोत्यांची डेमो ऑर्डर निश्चित झाली (₹{total}). कोणतेही पैसे आकारले गेले नाहीत.",
+
+          probTitle: "आम्ही कोणती समस्या सोडवत आहोत",
+          probSub: "लहान आणि अल्पभूधारक शेतकऱ्यांचे काढलेले बरेच धान्य कीड, दमटपणा आणि बुरशीमुळे वाया जाते—त्यामुळे बाजारभाव सर्वात कमी असताना काढणीनंतर लगेच घाईघाईत विकावे लागते.",
+          problems: [
+            ["सामान्य विणलेली पोती (बोऱ्या)", "स्वस्त आणि हलकी, पण पातळ विणलेल्या प्लास्टिकमुळे उंदीर सहज कुरतडतात, लोखंडी आकड्यांनी छिद्रे पडतात आणि दमट हवा थेट धान्यापर्यंत पोहोचते."],
+            ["जड धातूचे ड्रम आणि सायलो", "किडींविरुद्ध प्रभावी, पण जड, अवजड, महाग, शेतातील गाडी किंवा ट्रकवर हलवायला कठीण आणि कायमची जागा व्यापणारे."],
+            ["रासायनिक फवारे आणि धुरी", "अन्नधान्यात नको असलेले रासायनिक अवशेष राहू शकतात आणि हाताळताना काळजी घ्यावी लागते, जी लहान शेतकरी कुटुंबांना नको असते."]
+          ],
+
+          archTitle: "मूळ नावीन्य: मॉड्युलर ३-थर रचना",
+          archSub: "थर कायमचे चिकटवण्याऐवजी QuiltGuard संरक्षणाचे तीन बदलता येण्याजोगे, स्वच्छ करता येणारे भाग करते. ते कसे काम करते हे पाहण्यासाठी प्रत्येक थरावर क्लिक करा.",
+          layers: [
+            { title: "भाग १: मजबूत विणलेले बाहेरचे पोते", short: "उंदीर, खडबडीत हाताळणी आणि घसरण्यापासून संरक्षक कवच",
+              desc: "उंदीर, खडबडीत हाताळणी आणि रचण्याच्या ताणापासून भौतिक संरक्षण.",
+              points: ["अतिशय जाड, घट्ट विणलेले कापड उंदरांच्या कुरतडण्याला आणि फाटण्याला प्रतिकार करते.", "मजबूत बाजूच्या पकडीच्या पट्ट्यांमुळे लोखंडी आकड्यांची गरज राहत नाही.", "खडबडीत घसरणविरोधी पृष्ठभागामुळे रचलेली पोती स्थिर राहतात.", "दुहेरी शिवणीचे तळाचे कोपरे पूर्ण ५० किलो भार सहन करतात."] },
+            { title: "भाग २: हवाबंद फूड-ग्रेड आतील लायनर", short: "दमट हवा, पाण्याची वाफ आणि साठवणीतील किडे रोखतो",
+              desc: "दमट हवा आणि साठवणीतील किडे बाहेर ठेवणारा हवाबंद अडथळा.",
+              points: ["फूड-ग्रेड प्लास्टिक ओलाव्याची वाफ कोरड्या धान्यापर्यंत पोहोचू देत नाही.", "घडी-आणि-गुंडाळी पद्धतीचे वरचे तोंड बाहेरच्या पोत्यासह घट्ट बांधले जाते.", "स्क्रू-कॅप नळीमुळे रोज थोडे थोडे धान्य काढता येते.", "धुण्यासाठी किंवा बदलण्यासाठी सहज वेगळे होते."] },
+            { title: "भाग ३: काढता येणारी क्विल्टेड डेसिकंट पट्टी", short: "बंद पोत्यातील सक्रिय ओलावा नियंत्रण",
+              desc: "धान्याच्या स्तंभात लटकवलेले सक्रिय, रसायनमुक्त ओलावा आणि बुरशीपासून संरक्षण.",
+              points: ["३ × बिनविषारी सिलिका जेल पाऊच उरलेला ओलावा शोषून घेतात.", "३ × सुकी दालचिनी पाऊच नैसर्गिकरीत्या बुरशी आणि साठवणीतील किडे दूर ठेवतात.", "हंगामांच्या दरम्यान सहज काढून उन्हात वाळवता येते किंवा कमी उष्णतेने पुन्हा सक्रिय करता येते.", "गहू, तांदूळ, डाळी आणि भरड धान्यासाठी सुरक्षित."] }
+          ],
+
+          cmpTitle: "बाजारातील सामान्य बोरी विरुद्ध QuiltGuard",
+          cmpSub: "प्रत्येक वैशिष्ट्य शेत, ट्रक, गोदाम आणि घरातील खऱ्या अडचणींवर उपाय करते.",
+          th1: "रोजची साठवणीची समस्या", th2: "बाजारातील सामान्य पोते (बोरी)", th3: "QuiltGuard हे कसे सोडवते",
+          tagRisk: "धोका", tagSolved: "सुटले",
+          compare: [
+            ["पातळ कापड आणि उंदरांचे नुकसान", "पातळ धागे फाटतात आणि उंदरांना कुरतडणे सोपे जाते.", "अतिशय जाड, घट्ट विणलेले बाहेरचे पोते आणि दुहेरी शिवणीचे तळाचे कोपरे."],
+            ["दमट हवा आणि किडे", "हवा आणि धान्यातील भुंगे विणीतील फटींमधून आत जातात.", "वेगळे हवाबंद फूड-ग्रेड आतील प्लास्टिक लायनर ओलावा आणि किडे बाहेर ठेवते."],
+            ["साचलेला ओलावा आणि बुरशी", "उरलेला ओलावा अडकून राहतो आणि बुरशी लागते.", "काढता येणारी ६ पाऊचची क्विल्टेड पट्टी (सिलिका जेल + सुकी दालचिनी) उरलेला ओलावा शोषते आणि बुरशी रोखते."],
+            ["धारदार लोखंडी आकडे", "बोरीचे आकडे पोत्यातून थेट छिद्र पाडतात.", "मजबूत बाजूच्या पकडीच्या पट्ट्यांमुळे आकड्यांशिवाय सुरक्षित उचलता येते."],
+            ["घसरणारी रचलेली पोती", "गुळगुळीत पोती ट्रक किंवा खोलीत रचल्यावर घसरतात.", "खडबडीत घसरणविरोधी पृष्ठभागामुळे रचताना नैसर्गिक पकड मिळते."],
+            ["स्वयंपाकघरात रोजचा वापर", "संपूर्ण पोते उघडल्यावर दमट हवा वारंवार आत शिरते.", "स्क्रू-कॅप नळीमुळे कमीत कमी हवेच्या संपर्कात थोडे थोडे धान्य काढता येते."]
+          ],
+
+          faqTitle: "वारंवार विचारले जाणारे प्रश्न",
+          faqSub: "खर्च, रचना, साहित्य, सुरक्षित वापर आणि मर्यादा यांविषयी १५ झटपट उत्तरे.",
+          faq: [
+            ["एका ५० किलो QuiltGuard पोत्याची किंमत किती?", "प्रोटोटाइप युनिट (विरार/वसई येथे स्थानिक पातळीवर बनवलेले) साधारण ₹250–₹330 आणि मोठ्या कारखाना स्तरावर ₹180–₹250. दहा प्रोटोटाइप पोती (५०० किलो) सुमारे ₹2,500–₹3,300 मध्ये पडतात. एक युनिट ३–५+ हंगाम टिकेल अशी रचना असल्याने ५० किलो सुरक्षित साठवणीचा प्रभावी खर्च साधारण प्रति हंगाम ₹55 येतो (उदा. ४ हंगामांत विभागलेले ~₹220). हे व्यावहारिक अंदाज आहेत, निश्चित दरपत्रक नाही—प्रत्यक्ष खर्च पुरवठादाराचे दर, ऑर्डरचे प्रमाण आणि शिलाई मजुरीवर अवलंबून असतो."],
+            ["बाहेरचे पोते नेहमीच्या बाजारातील बोरीपेक्षा वेगळे कसे?", "नेहमीची बोरी पातळ, एकदाच वापरायची विणलेली पिशवी असते जी सहज फाटते आणि उंदीर कुरतडतात. QuiltGuard मध्ये अतिशय जाड, घट्ट विणलेले मजबूत बाहेरचे पोते, दुहेरी शिवणीचे मजबूत तळाचे कोपरे, घसरणविरोधी विण आणि शिवलेल्या बाजूच्या पकडीच्या पट्ट्या आहेत—सोबत हवाबंद आतील लायनर आणि ओलावा शोषणारी पट्टी."],
+            ["चौकोनी पिशवीऐवजी पारंपरिक बोरीचा आकार का ठेवला?", "उंच, लवचिक ५० किलोचे पोते शेतातील ट्रक आणि गोदामाच्या पॅलेटवर नीट रचता येते, रिकामे असताना सपाट घडी होते, शिवायला खूप स्वस्त पडते आणि वरच्या बाजूला घट्ट गुंडाळून खरी हवाबंद सील मिळते."],
+            ["भाग चिकटवलेले नसतील तर थरांमध्ये कीड किंवा धूळ शिरू शकते का?", "नाही. बाहेरचे पोते आतील लायनरभोवती घट्ट बसते आणि दोन्ही एकत्र गोळा करून घट्ट घडी-गुंडाळी पद्धतीने मजबूत पट्टा किंवा दोरीने बांधले जातात. धान्य आणि डेसिकंट पट्टी आतील लायनरमध्येच बंद राहतात."],
+            ["आवृत्ती १ साठी बेंटोनाइट माती आणि बायोचारऐवजी सिलिका जेल का?", "बेंटोनाइट माती आणि बायोचार शेतीच्या संकल्पनेला साजेसे आहेत, पण स्वच्छ आणि सातत्यपूर्ण मोठा पुरवठा सध्या मिळणे कठीण आहे. बिनविषारी सिलिका जेल मोठ्या प्रमाणात सहज मिळते, तपासायला सोपे आहे आणि कोरड्या उष्णतेने पुन्हा सक्रिय करता येते—त्यामुळे विश्वासार्ह ५० किलोचा प्रोटोटाइप दोन आठवड्यांत बनवता येतो. माती आणि बायोचार हे सेंद्रिय, जमिनीसाठी अनुकूल आवृत्ती २ चे भरणे म्हणून योजनेत आहेत."],
+            ["३ ते ५+ हंगामांनंतर पोत्याचे काय होते?", "तीन भाग चिकटवलेले नसून मॉड्युलर असल्याने जीर्ण झालेले थर स्वच्छपणे वेगळे करता येतात. शेतकरी एखादा भाग स्वच्छ करू शकतो, दुरुस्त करू शकतो किंवा बदलू शकतो—किंवा थर पुनर्वापर/पुनर्चक्रीकरणासाठी देऊ शकतो—संपूर्ण युनिट फेकण्याची गरज नाही."],
+            ["QuiltGuard मुळे धान्य कायमचे टिकते का?", "नाही. धान्य कोरडे, बंद आणि कीड-बुरशीपासून दूर ठेवल्याने ते अनेक महिने—चांगल्या साठवणीत अनेकदा वर्षभर किंवा त्याहून जास्त—सुरक्षित राहते, पण धान्य हे नैसर्गिक उत्पादन आहे. दीर्घकाळात ताजेपणा, सुगंध किंवा शिजण्याचा वेळ हळूहळू बदलू शकतो, म्हणून जुने धान्य आधी वापरा (आधी आलेले, आधी वापरा)."],
+            ["पोत्यात भरण्यापूर्वी धान्य वाळवावे लागते का?", "होय—योग्य वाळवणी नेहमी आधी येते. QuiltGuard आधीच वाळलेल्या धान्याचे बाहेरील ओलावा, किडे आणि उंदरांपासून संरक्षण करते; काढणीनंतर ओले धान्य वाळवण्याला हा पर्याय नाही. भरण्यापूर्वी ओलावा साधारण १२–१३% किंवा त्यापेक्षा कमी ठेवा."],
+            ["ओलावा तपासणी पट्टी कशासाठी आहे?", "आतील लायनरच्या वरच्या मानेजवळ रंग बदलणारी छोटी ओलावा दर्शक पट्टी असते. सील करण्यापूर्वी धान्य पुरेसे कोरडे आहे का हे तिच्यामुळे खात्रीने समजते, त्यामुळे चुकून ओले धान्य बंद होत नाही."],
+            ["उरलेले धान्य खराब न होऊ देता रोजच्या स्वयंपाकासाठी कसे काढायचे?", "आतील लायनरच्या स्क्रू-कॅप नळीतून एका वेळी काही किलो धान्य ओता आणि लगेच टोपण घट्ट लावा. त्यामुळे संपूर्ण पोते उघडावे लागत नाही आणि दमट हवा पुन्हा पुन्हा आत शिरत नाही."],
+            ["हंगामांच्या दरम्यान सिलिका जेल पट्टी पुन्हा कशी सक्रिय करायची?", "साठवण चक्र संपल्यावर उरलेले धान्य रिकामे करा, क्विल्टेड पट्टी वरच्या आतील कडेवरून काढा आणि पुढील हंगामासाठी कोरड्या उष्णतेने पुन्हा वाळवा. नंतर बाहेरचे आणि आतील पोते स्वच्छ करून सपाट घडी करून ठेवा. पट्टी अनेक हंगामांत पुन्हा वापरता येईल अशी बनवली आहे."],
+            ["सिलिका जेल सुरक्षित आहे का? ते धान्यात मिसळू शकते का?", "मणी दुहेरी शिवणीच्या कप्प्यांत बंद असतात, ज्यांना बारीक फूड-सेफ गाळणी कापड (चहाच्या पिशवीच्या जाळीसारखे) लावलेले असते, त्यामुळे ते धान्यापासून पूर्णपणे वेगळे राहतात. फक्त बिनविषारी, इंडिकेटर-रहित सिलिका जेल वापरले जाते—कोबाल्ट क्लोराइड असलेले रंग बदलणारे प्रकार टाळले आहेत."],
+            ["साठवलेल्या धान्यासाठी बुरशी एवढी गंभीर समस्या का आहे?", "साठवलेल्या धान्यात ओलावा अडकला की बुरशी वाढू शकते आणि अफ्लाटॉक्सिन तयार करू शकते—हे यकृताच्या गंभीर आजारांशी संबंधित घातक विष आहे. त्यामुळे धान्य कोरडे आणि बंद ठेवणे हा नुकसान टाळण्याचा मार्ग तसेच अन्न सुरक्षेचाही प्रश्न आहे."],
+            ["प्रोटोटाइप आणि मोठ्या उत्पादनाच्या किमतींत एवढा फरक का?", "एका प्रोटोटाइपमध्ये स्थानिक पातळीवर विकत घेतलेले भाग वापरले जातात: जाड फूड-ग्रेड लायनर, स्थानिक शिंप्याने शिवलेले बारीक जाळीचे कापड आणि नळ्या व पट्ट्यांचे लहान पॅक. कारखाना स्तरावर बाहेरची पोती, विशेष ऑक्सिजन-रोधक लायनर आणि क्विल्टेड पट्ट्या मोठ्या प्रमाणात बनतात—मात्र कारखान्यांना सहसा मोठी किमान ऑर्डर (अनेकदा ५००–५,००० नग) आणि २–३ आठवड्यांचा उत्पादन कालावधी लागतो, त्यामुळे ५०–१०० युनिटांचे मधले बॅच पटकन मिळणे कठीण असते."],
+            ["सुक्या दालचिनीचे पाऊच कसे उपयोगी पडतात?", "सुक्या दालचिनीच्या सालीत नैसर्गिक सुगंधी संयुगे (जसे सिनॅमल्डिहाइड) असतात, जी बंद, कमी ओलाव्याच्या वातावरणात बुरशीच्या बीजाणूंची वाढ रोखण्यास आणि सामान्य धान्य किडे दूर ठेवण्यास मदत करतात—रासायनिक फवारे किंवा धुरीच्या अवशेषांशिवाय."]
+          ],
+
+          labTitle: "बुरशीविरोधी संरक्षण प्रयोगशाळा",
+          labSub: "५० किलो पोत्यातील प्रत्यक्ष साठवण परिस्थितीचे अनुकरण करा आणि <strong>QuiltGuard</strong> (हवाबंद लायनर + सिलिका जेल + दालचिनी साल) <strong>सामान्य बोरी</strong>च्या तुलनेत बुरशीचा धोका कसा कमी करते ते पहा.",
+          labQG: "QuiltGuard (Gen-2)", labOrd: "सामान्य बोरी",
+          labMoist: "धान्याचा सुरुवातीचा ओलावा", labHum: "खोली / पावसाळी आर्द्रता", labDur: "साठवणीचा कालावधी", daysUnit: "दिवस",
+          howTitle: "आमची दुहेरी बुरशीविरोधी प्रणाली कशी काम करते",
+          howBody: "<strong>१. ओलाव्याची उपासमार:</strong> ३ सिलिका जेल पाऊच बंद लायनरमधील उरलेली वाफ शोषतात, त्यामुळे बुरशीला उगवण्यासाठी लागणारे पाणी मिळत नाही.<br><strong>२. वनस्पतीजन्य अडथळा:</strong> ३ सुक्या दालचिनी पाऊचमधून नैसर्गिक सुगंध पसरतो, जो रासायनिक अवशेषांशिवाय बुरशी आणि साठवणीतील भुंगे दूर ठेवतो.",
+          statusTitle: "अनुकरण केलेली साठवण स्थिती",
+          pillLow: "बुरशीचा धोका कमी", pillMod: "बुरशीचा धोका मध्यम", pillHigh: "बुरशीचा धोका जास्त",
+          riskLbl: "बुरशी वाढीचा धोका गुण", silicaLbl: "सिलिका जेलवरील ओलाव्याचा भार", naText: "लागू नाही (डेसिकंट नाही)",
+          recLbl: "प्रयोगशाळेची शिफारस",
+          advQGlow: "साठवणीसाठी सुरक्षित कालावधी. हवाबंद लायनर + सिलिका + दालचिनी पट्टी बुरशीची क्रिया दाबून ठेवत आहेत.",
+          advOrdLow: "अल्प मुदतीच्या साठवणीसाठी परिस्थिती सौम्य आहे, पण आर्द्रता वाढल्यास हे लवकर बदलू शकते.",
+          advQGmod: "धान्याचा ओलावा थोडा जास्त आहे. {d} दिवसांपेक्षा जास्त साठवण करण्यापूर्वी सिलिका पाऊच पुन्हा वाळवा.",
+          advOrdMod: "ओले डाग आणि भुंग्यांची हालचाल होण्याची शक्यता जास्त. डेसिकंटसह सीलबंद लायनरकडे वळण्याचा विचार करा.",
+          advQGhigh: "आधी धान्य उन्हात वाळवून १३% पेक्षा कमी ओलावा आणा! कमाल संरक्षणासाठी QuiltGuard लाही आधी वाळवलेले धान्य लागते.",
+          advOrdHigh: "खराब होण्याचा गंभीर धोका! सामान्य विणलेली पोती पावसाळी आर्द्रता थेट धान्यात जाऊ देतात.",
+
+          gtPouch: "६-पाऊच पट्टी", gtSteps: "वापरण्याची पद्धत (५ पायऱ्या)", gtCalc: "बचत कॅल्क्युलेटर",
+          pouchTitle: "काढता येणारी ६-पाऊचची क्विल्टेड पट्टी",
+          pouchSub: "सीलबंद आतील लायनरमध्ये उभी लटकते, त्यामुळे ५० किलो धान्याच्या स्तंभाच्या वरून, मधून आणि खालून ओलावा शोषला जातो.",
+          ribbonTitle: "पट्टीची मांडणी (आलटून पालटून)",
+          ribbonSub: "कापणीच्या दरम्यान उन्हात वाळवण्यासाठी किंवा ओव्हनमध्ये पुन्हा सक्रिय करण्यासाठी सहज काढता येते.",
+          pouchN: "पाऊच {n}", silicaName: "सिलिका जेल", cinnName: "दालचिनी",
+          pc1h: "३ × फूड-सेफ सिलिका जेल पाऊच",
+          pc1p: "बिनविषारी, इंडिकेटर-रहित मणी हवाबंद लायनरमधील उरलेली आर्द्रता शोषतात, ज्यामुळे थेंब जमणे आणि गुठळ्या होणे टळते.",
+          pc2h: "३ × सुक्या दालचिनी सालीचे पाऊच",
+          pc2p: "नैसर्गिक सुगंधी संयुगे रासायनिक फवारे किंवा धुरीच्या अवशेषांशिवाय बुरशी आणि साठवणीतील किडे दूर ठेवण्यास मदत करतात.",
+          stepsTitle: "QuiltGuard कसे वापरावे (५ पायऱ्या)",
+          stepsSub: "धान्याचे आयुष्य जास्तीत जास्त वाढवण्यासाठी प्रत्येक काढणी हंगामात ही सोपी दिनचर्या पाळा.",
+          steps: [
+            ["धान्य वाळवा", "भरण्यापूर्वी गहू, तांदूळ किंवा भरड धान्य उन्हात वाळवून सुरक्षित साठवणीच्या ओलाव्यापर्यंत (साधारण १२–१३% किंवा कमी) आणा."],
+            ["आतील लायनर घाला", "स्वच्छ, कोरडे फूड-ग्रेड लायनर मजबूत बाहेरच्या विणलेल्या पोत्यात ठेवा."],
+            ["भरा आणि पट्टी लटकवा", "५० किलो पर्यंत धान्य ओता आणि ६-पाऊचची क्विल्टेड पट्टी आत अडकवा."],
+            ["वरचे तोंड गुंडाळून बांधा", "जास्तीची हवा बाहेर काढा, दोन्ही थर एकत्र घडी करा आणि घट्ट बांधा."],
+            ["धान्य काढा आणि पुन्हा सक्रिय करा", "थोडे थोडे धान्य काढण्यासाठी स्क्रू-कॅप नळी वापरा. हंगामांच्या दरम्यान सिलिका पाऊच पुन्हा वाळवा."]
+          ],
+          calcTitle: "धान्य बचत कॅल्क्युलेटर",
+          calcSub: "सामान्य बोऱ्यांऐवजी QuiltGuard वापरल्याने प्रत्येक हंगामात किती धान्य आणि पैसे वाचतील, आणि पोत्यांची किंमत किती लवकर वसूल होईल याचा अंदाज घ्या.",
+          gWheat: "गहू (₹28/किलो)", gRice: "तांदूळ (₹42/किलो)", gMillet: "भरड धान्य (₹35/किलो)",
+          calcSacksLbl: "५० किलो पोत्यांची संख्या", calcPriceLbl: "बाजारभाव (₹ प्रति किलो)", calcLossLbl: "सामान्य पोत्यातील नेहमीचे नुकसान (%)",
+          calcCostLbl: "QuiltGuard किंमत (₹ प्रति पोते)",
+          mTotal: "एकूण साठवलेले धान्य", mSaved: "अंदाजे वाचलेले धान्य", mValue: "अंदाजे संरक्षित मूल्य / हंगाम",
+          mCost: "QuiltGuard ची एकूण गुंतवणूक", mPayback: "गुंतवणूक वसूल होण्याचा कालावधी", mNet: "४ हंगामांतील निव्वळ नफा", seasonsUnit: "हंगाम",
+
+          presBrand: "QuiltGuard सादरीकरण", presFs: "पूर्ण स्क्रीन", presExit: "बाहेर पडा (Esc)",
+          presPrev: "← मागे", presNext: "पुढे →", slideFmt: "स्लाइड {a} / {b}", slideWord: "स्लाइड",
+          slides: [
+            { k: "आढावा", h: "QuiltGuard: मॉड्युलर ५० किलो धान्य साठवण पोते", lead: "मिहीर आणि आरव यांनी तयार केलेले हलके, रसायनमुक्त, अनेक हंगाम टिकणारे पोते, जे गहू, तांदूळ आणि भरड धान्याचे उंदीर, कीटक, ओलावा आणि बुरशीपासून संरक्षण करते.",
+              c: [["५० किलो क्षमता", "प्रमाणित कृषी बोरीचा आकार, जो ट्रक आणि पॅलेटवर नीट रचता येतो."], ["रिकामे १.०–१.१ किलो", "हलके आणि रिकामे असताना सपाट घडी होते—अवजड धातूच्या ड्रमसारखे नाही."], ["₹180–₹330 किंमत", "मोठ्या कारखाना स्तरापासून स्थानिक प्रोटोटाइपपर्यंत परवडणारी श्रेणी."]] },
+            { k: "समस्या", h: "लहान शेतकऱ्यांचे काढलेले धान्य का वाया जाते", lead: "काढणीनंतरच्या नुकसानामुळे बाजारभाव सर्वात कमी असताना शेतकऱ्यांना लगेच घाईघाईत विकावे लागते.",
+              c: [["सामान्य बोऱ्या", "पातळ विण उंदीर कुरतडतात, आकड्यांनी छिद्रे पडतात आणि दमट हवा मोकळेपणाने आत जाते."], ["धातूचे सायलो", "प्रभावी, पण जड, महाग आणि कायमची जागा व्यापणारे."], ["रासायनिक फवारे", "घरगुती अन्नधान्यात नको असलेले रासायनिक अवशेष राहू शकतात."]] },
+            { k: "मॉड्युलर रचना", h: "३-थरांची बदलता येणारी रचना", lead: "तीन वेगळे, स्वच्छ करता येणारे भाग—कधीही कायमचे चिकटवलेले नाहीत.",
+              c: [["१. विणलेले बाहेरचे पोते", "दुहेरी शिवणीचे कोपरे, घसरणविरोधी पृष्ठभाग आणि बाजूच्या पकडीच्या पट्ट्यांसह कुरतडण्यास प्रतिरोधक कवच."], ["२. हवाबंद आतील लायनर", "ओलावा आणि किडे रोखणारा फूड-ग्रेड अडथळा, स्क्रू-कॅप नळीसह."], ["३. ६-पाऊच पट्टी", "धान्याच्या स्तंभात लटकवलेले ३ सिलिका जेल + ३ सुकी दालचिनी पाऊच."]] },
+            { k: "बुरशीविरोधी विज्ञान", h: "दुहेरी रसायनमुक्त बुरशी संरक्षण", lead: "ओलाव्याची उपासमार आणि नैसर्गिक वनस्पतीजन्य प्रतिबंध यांच्या संयोगाने बुरशीची उगवण थांबवते.",
+              c: [["सिलिका जेल मणी", "इंडिकेटर-रहित, फूड-सेफ डेसिकंट हवाबंद लायनरमधील उरलेला दमटपणा शोषते."], ["सुकी दालचिनी साल", "नैसर्गिक सुगंधी संयुगे बुरशीचे बीजाणू आणि साठवणीतील भुंगे दूर ठेवण्यास मदत करतात."], ["पुन्हा वापरता येणारी आणि वाळवता येणारी", "हंगामांच्या दरम्यान पट्टी काढून कोरड्या उष्णतेने सिलिका जेल पुन्हा सक्रिय करा."]] },
+            { k: "परिणाम", h: "खऱ्या शेतांसाठी, ट्रकसाठी आणि स्वयंपाकघरांसाठी बनवलेले", lead: "पारंपरिक धान्याच्या पोत्यांच्या प्रत्येक खऱ्या अडचणीवर प्रत्येक तपशील उपाय करतो.",
+              c: [["अनेक हंगाम पुन्हा वापर", "संपूर्ण पोते न फेकता वैयक्तिक थर धुवा आणि बदला."], ["आकड्यांमुळे नुकसान नाही", "मजबूत बाजूच्या पट्ट्या विनाशकारी लोखंडी बोरी आकड्यांची जागा घेतात."], ["शेतकऱ्यांचे चांगले उत्पन्न", "अनेक महिने सुरक्षित साठवा आणि बाजारभाव सुधारल्यावर विका."]] }
+          ],
+          footer: "<strong>QuiltGuard</strong> · मॉड्युलर ५० किलो कृषी धान्य साठवण पोते · मिहीर आणि आरव यांनी तयार केलेले · Claude (Anthropic चे AI) च्या मदतीने · डेमो शॉप, खरी ऑर्डर नाही"
+        },
+
+        /* -------------------------------- HINDI -------------------------------- */
+        hi: {
+          ddHome: "QuiltGuard होम", ddOrder: "त्वरित ऑर्डर", ddGuide: "किसान गाइड", ddLab: "फफूंदरोधी प्रयोगशाला",
+          navHome: "होम", navLab: "फफूंदरोधी प्रयोगशाला", navGuide: "किसान गाइड",
+          navProblem: "समस्या", navArch: "3-परत", navCompare: "तुलना", navFaq: "सवाल-जवाब",
+          navPresent: "प्रस्तुति", navShop: "खरीदें",
+
+          heroBadge: "खाद्य संरक्षण और कटाई के बाद भंडारण · मिहिर और आरव द्वारा",
+          heroTitle: "QuiltGuard: मॉड्यूलर 50 किलो कृषि अनाज भंडारण बोरी",
+          heroSub: "गेहूं, चावल और मोटे अनाज को चूहों, कीड़ों, जमी नमी और फफूंद से बचाने वाली हल्की, रसायन-मुक्त, कई मौसम चलने वाली बोरी—महंगे साइलो के बिना।",
+          heroCta: "त्वरित ऑर्डर", heroLab: "फफूंदरोधी प्रयोगशाला खोलें", heroPresent: "प्रस्तुति मोड",
+          stat1: "मानक बोरी की क्षमता", stat2: "सिलिका + दालचीनी पाउच", stat3: "खाली बोरी का वज़न", stat4: "थोक से प्रोटोटाइप तक लागत",
+
+          shopTitle: "QuiltGuard खरीदें",
+          shopSub: "Gen-2 इंजीनियर्ड संस्करण की 50 किलो मॉड्यूलर अनाज भंडारण बोरी ऑर्डर करें—खेत, गोदाम और घरेलू भंडारण के लिए बनी।",
+          inStock: "उपलब्ध (डेमो स्टोर)",
+          prodName: "QuiltGuard 50 किलो मॉड्यूलर बोरी (Gen-2)",
+          prodDesc: "इसमें शामिल: कुतरने से बचाने वाली बाहरी बुनी बोरी + हवाबंद फूड-ग्रेड भीतरी लाइनर + निकाली जा सकने वाली 6-पाउच क्विल्टेड पट्टी (3 सिलिका जेल + 3 सूखी दालचीनी)।",
+          perSack: "/ प्रति बोरी (अनुमानित)",
+          packLabel: "संस्करण / पैक चुनें",
+          optProto: "विरार/वसई प्रोटोटाइप यूनिट (₹290 / बोरी)",
+          optBulk: "थोक फैक्ट्री स्तर का पैक (₹220 / बोरी)",
+          qtyLabel: "मात्रा (50 किलो की बोरियां)",
+          summaryLabel: "ऑर्डर सारांश:",
+          summaryFmt: "{n} बोरी ({kg} किलो क्षमता) · कुल: ₹{total}",
+          buyBtn: "अभी खरीदें",
+          orderFmt: "{n} QuiltGuard बोरी का डेमो ऑर्डर पक्का हुआ (₹{total})। कोई भुगतान नहीं लिया गया।",
+
+          probTitle: "हम किस समस्या को हल कर रहे हैं",
+          probSub: "छोटे और सीमांत किसानों का कटा हुआ काफी अनाज कीड़ों, सीलन और फफूंद से खराब हो जाता है—जिससे उन्हें बाज़ार भाव सबसे कम होने पर कटाई के तुरंत बाद जल्दबाज़ी में बेचना पड़ता है।",
+          problems: [
+            ["साधारण बुनी बोरियां", "सस्ती और हल्की, पर पतले बुने प्लास्टिक को चूहे आसानी से कुतर देते हैं, नुकीले लोहे के हुक छेद कर देते हैं और नम हवा सीधे अनाज तक पहुंच जाती है।"],
+            ["भारी धातु के ड्रम और साइलो", "कीड़ों के खिलाफ असरदार, पर भारी, भारी-भरकम, महंगे, खेत की गाड़ी या ट्रक पर ले जाने में मुश्किल और स्थायी जगह घेरने वाले।"],
+            ["रासायनिक स्प्रे और धुआं", "खाद्यान्न में अनचाहे रासायनिक अवशेष छोड़ सकते हैं और संभालने में सावधानी चाहिए, जिससे छोटे किसान परिवार अक्सर बचना चाहते हैं।"]
+          ],
+
+          archTitle: "मूल नवाचार: मॉड्यूलर 3-परत डिज़ाइन",
+          archSub: "परतों को हमेशा के लिए चिपकाने की बजाय QuiltGuard सुरक्षा को तीन बदले जा सकने वाले, साफ किए जा सकने वाले हिस्सों में बांटता है। यह कैसे काम करता है, देखने के लिए हर परत पर क्लिक करें।",
+          layers: [
+            { title: "भाग 1: मज़बूत बुनी बाहरी बोरी", short: "चूहों, खुरदरी हैंडलिंग और फिसलन से भौतिक कवच",
+              desc: "चूहों, खुरदरी हैंडलिंग और ढेर लगाने के दबाव से भौतिक सुरक्षा।",
+              points: ["बेहद मोटा, कसकर बुना कपड़ा चूहों के कुतरने और फटने का मुकाबला करता है।", "मज़बूत साइड पकड़ पट्टियां नुकीले लोहे के हुक की ज़रूरत खत्म करती हैं।", "खुरदरी फिसलनरोधी सतह से रखी हुई बोरियां स्थिर रहती हैं।", "दोहरी सिलाई वाले निचले कोने पूरे 50 किलो का भार संभालते हैं।"] },
+            { title: "भाग 2: हवाबंद फूड-ग्रेड भीतरी लाइनर", short: "नम हवा, भाप और भंडारण कीड़ों को रोकता है",
+              desc: "नम हवा और भंडारण के कीड़ों को बाहर रखने वाली हवाबंद रुकावट।",
+              points: ["फूड-ग्रेड प्लास्टिक नमी की भाप को सूखे अनाज तक नहीं पहुंचने देता।", "तह-और-लपेट वाला ऊपरी मुंह बाहरी बोरी के साथ कसकर बंधता है।", "लगा हुआ स्क्रू-कैप टोंटी रोज़ थोड़ा-थोड़ा अनाज निकालने देती है।", "धोने या बदलने के लिए आसानी से अलग हो जाता है।"] },
+            { title: "भाग 3: निकाली जा सकने वाली क्विल्टेड डेसिकेंट पट्टी", short: "बंद बोरी के भीतर सक्रिय नमी नियंत्रण",
+              desc: "अनाज के स्तंभ के भीतर लटकी सक्रिय, रसायन-मुक्त नमी और फफूंद से सुरक्षा।",
+              points: ["3 × बिना ज़हर वाले सिलिका जेल पाउच बची हुई सीलन सोख लेते हैं।", "3 × सूखी दालचीनी के पाउच प्राकृतिक रूप से फफूंद और भंडारण कीड़ों को दूर रखते हैं।", "मौसमों के बीच आसानी से निकालकर धूप में सुखाई या कम आंच पर फिर से सक्रिय की जा सकती है।", "गेहूं, चावल, दालों और मोटे अनाज के लिए सुरक्षित।"] }
+          ],
+
+          cmpTitle: "बाज़ार की साधारण बोरी बनाम QuiltGuard",
+          cmpSub: "हर विशेषता खेत, ट्रक, गोदाम और रोज़मर्रा के घरों की असली दिक्कतों का हल करती है।",
+          th1: "रोज़ की भंडारण समस्या", th2: "बाज़ार की साधारण बोरी", th3: "QuiltGuard इसे कैसे हल करता है",
+          tagRisk: "जोखिम", tagSolved: "हल",
+          compare: [
+            ["पतला कपड़ा और चूहों का नुकसान", "पतले धागे फट जाते हैं और चूहों के लिए कुतरना आसान होता है।", "बेहद मोटी, कसकर बुनी बाहरी बोरी और दोहरी सिलाई वाले निचले कोने।"],
+            ["नम हवा और कीड़े", "हवा और अनाज के घुन बुनाई की दरारों से अंदर चले जाते हैं।", "अलग हवाबंद फूड-ग्रेड भीतरी प्लास्टिक लाइनर नमी और कीड़ों को बाहर रखता है।"],
+            ["जमी सीलन और फफूंद", "बची हुई सीलन अंदर फंसी रहती है और फफूंद लगाती है।", "निकाली जा सकने वाली 6-पाउच क्विल्टेड पट्टी (सिलिका जेल + सूखी दालचीनी) बची नमी सोखती है और फफूंद रोकती है।"],
+            ["नुकीले लोहे के हुक", "बोरी के हुक बोरी में सीधे छेद कर देते हैं।", "मज़बूत साइड पकड़ पट्टियां हुक के बिना सुरक्षित उठाने देती हैं।"],
+            ["फिसलने वाली रखी बोरियां", "चिकनी बोरियां ट्रक या कमरे में रखने पर फिसलती हैं।", "खुरदरी फिसलनरोधी बनावट रखते समय प्राकृतिक पकड़ देती है।"],
+            ["रसोई में रोज़ का इस्तेमाल", "पूरी बोरी खोलने पर नम हवा बार-बार अंदर घुस जाती है।", "स्क्रू-कैप टोंटी से कम से कम हवा के संपर्क में थोड़ा-थोड़ा अनाज निकाला जा सकता है।"]
+          ],
+
+          faqTitle: "अक्सर पूछे जाने वाले सवाल",
+          faqSub: "लागत, डिज़ाइन, सामग्री, सुरक्षित उपयोग और सीमाओं के बारे में 15 त्वरित जवाब।",
+          faq: [
+            ["एक 50 किलो QuiltGuard बोरी की कीमत कितनी है?", "प्रोटोटाइप यूनिट (विरार/वसई में स्थानीय स्तर पर बनी) लगभग ₹250–₹330 और थोक फैक्ट्री स्तर पर ₹180–₹250। दस प्रोटोटाइप बोरियां (500 किलो) करीब ₹2,500–₹3,300 की पड़ती हैं। एक यूनिट 3–5+ मौसम चलने के लिए बनी है, इसलिए 50 किलो सुरक्षित भंडारण की असरदार लागत लगभग ₹55 प्रति मौसम बैठती है (जैसे 4 मौसमों में बंटे ~₹220)। ये व्यावहारिक अनुमान हैं, पक्के कोटेशन नहीं—असली लागत सप्लायर के दाम, ऑर्डर की मात्रा और सिलाई मज़दूरी पर निर्भर करती है।"],
+            ["बाहरी बोरी साधारण बाज़ार की बोरी से कैसे अलग है?", "साधारण बोरी पतली, एक बार इस्तेमाल होने वाली बुनी थैली होती है जो आसानी से फटती है और चूहे कुतर देते हैं। QuiltGuard में बेहद मोटी, कसकर बुनी मज़बूत बाहरी बोरी, दोहरी सिलाई वाले मज़बूत निचले कोने, फिसलनरोधी बुनाई और सिली हुई साइड पकड़ पट्टियां हैं—साथ में हवाबंद भीतरी लाइनर और नमी सोखने वाली पट्टी।"],
+            ["डिब्बेनुमा थैली की जगह पारंपरिक बोरी का आकार क्यों रखा?", "लंबी, लचीली 50 किलो की बोरी खेत के ट्रक और गोदाम के पैलेट पर सलीके से रखी जा सकती है, खाली होने पर सपाट मुड़ जाती है, सिलाई में बहुत सस्ती पड़ती है और ऊपर से कसकर लपेटने पर सच्ची हवाबंद सील बनती है।"],
+            ["अगर हिस्से चिपके नहीं हैं, तो क्या परतों के बीच कीड़े या धूल घुस सकते हैं?", "नहीं। बाहरी बोरी भीतरी लाइनर पर कसकर बैठती है और दोनों को साथ समेटकर कसी हुई तह-लपेट सील में मज़बूत पट्टे या रस्सी से बांधा जाता है। अनाज और डेसिकेंट पट्टी भीतरी लाइनर के अंदर ही बंद रहते हैं।"],
+            ["संस्करण 1 के लिए बेंटोनाइट मिट्टी और बायोचार की जगह सिलिका जेल क्यों?", "बेंटोनाइट मिट्टी और बायोचार खेती की सोच से अच्छा मेल खाते हैं, पर साफ और एक-सा थोक सप्लाई अभी मिलना मुश्किल है। बिना ज़हर वाला सिलिका जेल थोक में आसानी से मिलता है, परखना आसान है और सूखी गर्मी से दोबारा सक्रिय किया जा सकता है—इसलिए भरोसेमंद 50 किलो का प्रोटोटाइप दो हफ्ते में बन सकता है। मिट्टी और बायोचार जैविक, मिट्टी-अनुकूल संस्करण 2 की भराई के रूप में योजना में हैं।"],
+            ["3 से 5+ मौसम के बाद बोरी का क्या होता है?", "तीनों हिस्से चिपके नहीं बल्कि मॉड्यूलर हैं, इसलिए घिसी हुई परतें साफ-सुथरे ढंग से अलग की जा सकती हैं। किसान एक हिस्से को साफ, मरम्मत या बदल सकता है—या परतों को दोबारा इस्तेमाल/रीसायकल के लिए दे सकता है—पूरी यूनिट फेंकने की ज़रूरत नहीं।"],
+            ["क्या QuiltGuard से अनाज हमेशा के लिए टिक जाता है?", "नहीं। अनाज को सूखा, बंद और कीड़ों व फफूंद से दूर रखने से वह कई महीनों—अच्छे भंडारण में अक्सर साल भर या उससे ज़्यादा—सुरक्षित रहता है, पर अनाज फिर भी प्राकृतिक उत्पाद है। लंबे समय में ताज़गी, खुशबू या पकने का समय धीरे-धीरे बदल सकता है, इसलिए पुराना अनाज पहले इस्तेमाल करें (पहले आया, पहले जाए)।"],
+            ["क्या बोरी भरने से पहले भी अनाज सुखाना पड़ता है?", "हां—ठीक से सुखाना हमेशा पहले आता है। QuiltGuard पहले से सूखे अनाज को बाहरी नमी, कीड़ों और चूहों से बचाता है; यह कटाई के बाद गीले अनाज को सुखाने का विकल्प नहीं है। भरने से पहले नमी लगभग 12–13% या उससे कम रखें।"],
+            ["नमी जांच पट्टी किस काम की है?", "भीतरी लाइनर की ऊपरी गर्दन के पास रंग बदलने वाली एक छोटी नमी सूचक पट्टी लगी होती है। सील करने से पहले इससे पक्का हो जाता है कि अनाज पर्याप्त सूखा है, इसलिए गलती से गीला अनाज बंद नहीं होता।"],
+            ["बाकी अनाज खराब किए बिना रोज़ के खाना पकाने के लिए अनाज कैसे निकालें?", "भीतरी लाइनर की स्क्रू-कैप टोंटी से एक बार में कुछ किलो अनाज निकालें और तुरंत ढक्कन कस दें। इससे पूरी बोरी खोलनी नहीं पड़ती और नम हवा बार-बार अंदर नहीं घुसती।"],
+            ["मौसमों के बीच सिलिका जेल पट्टी को दोबारा कैसे सक्रिय करें?", "भंडारण चक्र के बाद बचा अनाज खाली करें, क्विल्टेड पट्टी को ऊपरी भीतरी किनारे से निकालें और अगले मौसम के लिए सूखी गर्मी से फिर सुखा लें। फिर बाहरी और भीतरी बोरी साफ करके सपाट मोड़कर रखें। पट्टी कई मौसमों तक दोबारा इस्तेमाल के लिए बनी है।"],
+            ["क्या सिलिका जेल सुरक्षित है? क्या यह अनाज में मिल सकता है?", "मोती दोहरी सिलाई वाली जेबों में बंद रहते हैं, जिन पर बारीक फूड-सेफ छन्ना कपड़ा (चाय की थैली की जाली जैसा) लगा होता है, इसलिए वे अनाज से पूरी तरह अलग रहते हैं। सिर्फ बिना ज़हर वाला, इंडिकेटर-रहित सिलिका जेल इस्तेमाल होता है—कोबाल्ट क्लोराइड वाले रंग बदलने वाले प्रकार टाले गए हैं।"],
+            ["भंडारित अनाज के लिए फफूंद इतनी गंभीर समस्या क्यों है?", "भंडारित अनाज में सीलन फंस जाए तो फफूंद उग सकती है और एफ्लाटॉक्सिन बना सकती है—यह जिगर की गंभीर बीमारियों से जुड़ा खतरनाक ज़हर है। इसलिए अनाज को सूखा और बंद रखना नुकसान से बचने के साथ-साथ खाद्य सुरक्षा का भी मामला है।"],
+            ["प्रोटोटाइप और थोक की कीमतों में इतना फर्क क्यों है?", "एक प्रोटोटाइप में स्थानीय स्तर पर खरीदे गए हिस्से लगते हैं: मोटे फूड-ग्रेड लाइनर, स्थानीय दर्ज़ी से सिला बारीक जाली का कपड़ा और टोंटी व पट्टियों के छोटे पैक। फैक्ट्री स्तर पर बाहरी बोरियां, खास ऑक्सीजन-रोधी लाइनर और क्विल्टेड पट्टियां बड़े पैमाने पर बनती हैं—हालांकि फैक्ट्रियों को आमतौर पर बड़े न्यूनतम ऑर्डर (अक्सर 500–5,000 नग) और 2–3 हफ्ते का उत्पादन समय चाहिए, जिससे 50–100 यूनिट के बीच के बैच जल्दी मिलना मुश्किल होता है।"],
+            ["सूखी दालचीनी के पाउच कैसे मदद करते हैं?", "सूखी दालचीनी की छाल में प्राकृतिक सुगंधित यौगिक (जैसे सिनेमल्डिहाइड) होते हैं, जो बंद, कम नमी वाले वातावरण में फफूंद के बीजाणुओं की वृद्धि रोकने और आम अनाज कीड़ों को दूर रखने में मदद करते हैं—रासायनिक स्प्रे या धुएं के अवशेषों के बिना।"]
+          ],
+
+          labTitle: "फफूंदरोधी सुरक्षा प्रयोगशाला",
+          labSub: "50 किलो की बोरी के भीतर असली भंडारण स्थितियों का अनुकरण करें और देखें कि <strong>QuiltGuard</strong> (हवाबंद लाइनर + सिलिका जेल + दालचीनी छाल) <strong>साधारण बोरी</strong> की तुलना में फफूंद का जोखिम कैसे घटाता है।",
+          labQG: "QuiltGuard (Gen-2)", labOrd: "साधारण बोरी",
+          labMoist: "अनाज की शुरुआती नमी", labHum: "कमरे / मानसून की आर्द्रता", labDur: "भंडारण अवधि", daysUnit: "दिन",
+          howTitle: "हमारी दोहरी फफूंदरोधी प्रणाली कैसे काम करती है",
+          howBody: "<strong>1. नमी की भुखमरी:</strong> 3 सिलिका जेल पाउच बंद लाइनर में बची भाप सोख लेते हैं, जिससे फफूंद को उगने के लिए ज़रूरी पानी नहीं मिलता।<br><strong>2. वनस्पति अवरोध:</strong> 3 सूखी दालचीनी पाउच प्राकृतिक सुगंध छोड़ते हैं, जो रासायनिक अवशेषों के बिना फफूंद और भंडारण के घुन को दूर रखती है।",
+          statusTitle: "अनुकरण की गई भंडारण स्थिति",
+          pillLow: "फफूंद का जोखिम कम", pillMod: "फफूंद का जोखिम मध्यम", pillHigh: "फफूंद का जोखिम अधिक",
+          riskLbl: "फफूंद वृद्धि जोखिम स्कोर", silicaLbl: "सिलिका जेल पर नमी का भार", naText: "लागू नहीं (कोई डेसिकेंट नहीं)",
+          recLbl: "प्रयोगशाला की सिफारिश",
+          advQGlow: "भंडारण के लिए सुरक्षित अवधि। हवाबंद लाइनर + सिलिका + दालचीनी पट्टी फफूंद की गतिविधि दबाए हुए हैं।",
+          advOrdLow: "अल्पकालिक भंडारण के लिए स्थितियां हल्की हैं, लेकिन आर्द्रता बढ़ने पर यह जल्दी बदल सकता है।",
+          advQGmod: "अनाज की नमी थोड़ी ज़्यादा है। {d} दिन से ज़्यादा भंडारण बढ़ाने से पहले सिलिका पाउच फिर सुखा लें।",
+          advOrdMod: "नम धब्बों और घुन की गतिविधि की संभावना ज़्यादा है। डेसिकेंट के साथ सीलबंद लाइनर अपनाने पर विचार करें।",
+          advQGhigh: "पहले अनाज को धूप में सुखाकर 13% से कम नमी पर लाएं! अधिकतम सुरक्षा के लिए QuiltGuard को भी पहले से सूखा अनाज चाहिए।",
+          advOrdHigh: "खराब होने का गंभीर खतरा! साधारण बुनी बोरियां मानसून की आर्द्रता को सीधे अनाज में जाने देती हैं।",
+
+          gtPouch: "6-पाउच पट्टी", gtSteps: "इस्तेमाल का तरीका (5 चरण)", gtCalc: "बचत कैलकुलेटर",
+          pouchTitle: "निकाली जा सकने वाली 6-पाउच क्विल्टेड पट्टी",
+          pouchSub: "सीलबंद भीतरी लाइनर में सीधी लटकती है, ताकि 50 किलो अनाज के स्तंभ के ऊपर, बीच और नीचे से नमी खिंचे।",
+          ribbonTitle: "पट्टी का लेआउट (बारी-बारी से)",
+          ribbonSub: "कटाई के बीच धूप में सुखाने या ओवन में दोबारा सक्रिय करने के लिए आसानी से निकल जाती है।",
+          pouchN: "पाउच {n}", silicaName: "सिलिका जेल", cinnName: "दालचीनी",
+          pc1h: "3 × फूड-सेफ सिलिका जेल पाउच",
+          pc1p: "बिना ज़हर वाले, इंडिकेटर-रहित मोती हवाबंद लाइनर के भीतर बची नमी सोखते हैं ताकि बूंदें जमने और गुच्छे बनने से बचें।",
+          pc2h: "3 × सूखी दालचीनी छाल के पाउच",
+          pc2p: "प्राकृतिक सुगंधित यौगिक रासायनिक स्प्रे या धुएं के अवशेषों के बिना फफूंद और भंडारण कीड़ों को दूर रखने में मदद करते हैं।",
+          stepsTitle: "QuiltGuard का इस्तेमाल कैसे करें (5 चरण)",
+          stepsSub: "अनाज की शेल्फ लाइफ बढ़ाने के लिए हर कटाई के मौसम में यह आसान दिनचर्या अपनाएं।",
+          steps: [
+            ["अनाज सुखाएं", "भरने से पहले गेहूं, चावल या मोटे अनाज को धूप में सुखाकर सुरक्षित भंडारण नमी (लगभग 12–13% या कम) पर लाएं।"],
+            ["भीतरी लाइनर डालें", "साफ, सूखा फूड-ग्रेड लाइनर मज़बूत बाहरी बुनी बोरी के अंदर रखें।"],
+            ["भरें और पट्टी लटकाएं", "50 किलो तक अनाज डालें और 6-पाउच क्विल्टेड पट्टी अंदर अटका दें।"],
+            ["ऊपर से लपेटकर बांधें", "ज़्यादा हवा निकालें, दोनों परतों को साथ मोड़ें और कसकर बांध दें।"],
+            ["अनाज निकालें और दोबारा सक्रिय करें", "थोड़ा-थोड़ा अनाज निकालने के लिए स्क्रू-कैप टोंटी इस्तेमाल करें। मौसमों के बीच सिलिका पाउच फिर सुखाएं।"]
+          ],
+          calcTitle: "अनाज बचत कैलकुलेटर",
+          calcSub: "अनुमान लगाएं कि साधारण बोरियों की जगह QuiltGuard अपनाने से हर मौसम में कितना अनाज और पैसा बच सकता है, और बोरियों की लागत कितनी जल्दी वसूल होगी।",
+          gWheat: "गेहूं (₹28/किलो)", gRice: "चावल (₹42/किलो)", gMillet: "मोटा अनाज (₹35/किलो)",
+          calcSacksLbl: "50 किलो की बोरियों की संख्या", calcPriceLbl: "बाज़ार भाव (₹ प्रति किलो)", calcLossLbl: "साधारण बोरी में सामान्य नुकसान (%)",
+          calcCostLbl: "QuiltGuard कीमत (₹ प्रति बोरी)",
+          mTotal: "कुल भंडारित अनाज", mSaved: "अनुमानित बचा अनाज", mValue: "अनुमानित सुरक्षित मूल्य / मौसम",
+          mCost: "QuiltGuard का कुल निवेश", mPayback: "लागत वसूल होने की अवधि", mNet: "4 मौसम में शुद्ध लाभ", seasonsUnit: "मौसम",
+
+          presBrand: "QuiltGuard प्रस्तुति", presFs: "पूरी स्क्रीन", presExit: "बाहर निकलें (Esc)",
+          presPrev: "← पीछे", presNext: "आगे →", slideFmt: "स्लाइड {a} / {b}", slideWord: "स्लाइड",
+          slides: [
+            { k: "अवलोकन", h: "QuiltGuard: मॉड्यूलर 50 किलो अनाज भंडारण बोरी", lead: "मिहिर और आरव द्वारा बनाई गई हल्की, रसायन-मुक्त, कई मौसम चलने वाली बोरी, जो गेहूं, चावल और मोटे अनाज को चूहों, कीड़ों, नमी और फफूंद से बचाती है।",
+              c: [["50 किलो क्षमता", "मानक कृषि बोरी का आकार, जो ट्रक और पैलेट पर सलीके से रखा जा सकता है।"], ["खाली 1.0–1.1 किलो", "हल्की और खाली होने पर सपाट मुड़ जाती है—भारी धातु के ड्रम की तरह नहीं।"], ["₹180–₹330 लागत", "थोक फैक्ट्री स्तर से स्थानीय प्रोटोटाइप तक किफायती दायरा।"]] },
+            { k: "समस्या", h: "छोटे किसानों का कटा अनाज क्यों बर्बाद होता है", lead: "कटाई के बाद के नुकसान के कारण किसानों को बाज़ार भाव सबसे कम होने पर तुरंत जल्दबाज़ी में बेचना पड़ता है।",
+              c: [["साधारण बोरियां", "पतली बुनाई को चूहे कुतरते हैं, हुक छेद करते हैं और नम हवा खुलकर अंदर आती है।"], ["धातु के साइलो", "असरदार, पर भारी, महंगे और स्थायी जगह घेरने वाले।"], ["रासायनिक स्प्रे", "घरेलू खाद्यान्न में अनचाहे रासायनिक अवशेष छोड़ सकते हैं।"]] },
+            { k: "मॉड्यूलर डिज़ाइन", h: "3-परत की बदली जा सकने वाली संरचना", lead: "तीन अलग, साफ किए जा सकने वाले हिस्से—कभी हमेशा के लिए चिपके नहीं।",
+              c: [["1. बुनी बाहरी बोरी", "दोहरी सिलाई वाले कोनों, फिसलनरोधी बनावट और साइड पकड़ पट्टियों के साथ कुतरने से बचाने वाला कवच।"], ["2. हवाबंद भीतरी लाइनर", "नमी और कीड़ों को रोकने वाली फूड-ग्रेड रुकावट, स्क्रू-कैप टोंटी के साथ।"], ["3. 6-पाउच पट्टी", "अनाज के स्तंभ में लटके 3 सिलिका जेल + 3 सूखी दालचीनी पाउच।"]] },
+            { k: "फफूंदरोधी विज्ञान", h: "दोहरी रसायन-मुक्त फफूंद सुरक्षा", lead: "नमी की भुखमरी और प्राकृतिक वनस्पति रोकथाम को मिलाकर फफूंद का उगना रोकता है।",
+              c: [["सिलिका जेल मोती", "इंडिकेटर-रहित, फूड-सेफ डेसिकेंट हवाबंद लाइनर के भीतर बची सीलन सोखता है।"], ["सूखी दालचीनी छाल", "प्राकृतिक सुगंधित यौगिक फफूंद के बीजाणुओं और भंडारण के घुन को दूर रखने में मदद करते हैं।"], ["दोबारा इस्तेमाल और सुखाने योग्य", "मौसमों के बीच पट्टी निकालकर सूखी गर्मी से सिलिका जेल दोबारा सक्रिय करें।"]] },
+            { k: "प्रभाव", h: "असली खेतों, ट्रकों और रसोइयों के लिए बनी", lead: "हर विवरण पारंपरिक अनाज बोरियों की असली दिक्कत का हल करता है।",
+              c: [["कई मौसम दोबारा इस्तेमाल", "पूरी बोरी फेंके बिना अलग-अलग परतें धोएं और बदलें।"], ["हुक से कोई नुकसान नहीं", "मज़बूत साइड पट्टियां विनाशकारी नुकीले लोहे के बोरी हुक की जगह लेती हैं।"], ["किसान की बेहतर आमदनी", "महीनों सुरक्षित रखें और बाज़ार भाव सुधरने पर बेचें।"]] }
+          ],
+          footer: "<strong>QuiltGuard</strong> · मॉड्यूलर 50 किलो कृषि अनाज भंडारण बोरी · मिहिर और आरव द्वारा डिज़ाइन · Claude (Anthropic का AI) की मदद से · डेमो शॉप, कोई असली ऑर्डर नहीं"
+        }
+      };
+
+      /* ======================= STATE & HELPERS ======================= */
+      let lang = 'en';
+      try { const saved = localStorage.getItem('qg-lang'); if (saved && T[saved]) lang = saved; } catch (e) {}
+
+      const tr = (k) => (T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
+      const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
+      const $ = (id) => document.getElementById(id);
+
+      /* ======================= EMOJIS (same in every language) ======================= */
+      const EM = {
+        ddHome: '🌾', ddOrder: '🛒', ddGuide: '📖', ddLab: '🧪',
+        buyBtn: '🛒'
+      };
+
+      let currentLayer = 0;
+      let labMode = 'quiltguard';
+      let currentSlide = 0;
+      let openFaq = 0;
+
+      /* ======================= TABS / NAV ======================= */
+      const brandDropdown = $('brandDropdown');
+      const brandToggleBtn = $('brandToggleBtn');
+
+      function closeDropdown() {
+        brandDropdown.classList.remove('open');
+        brandToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+      function openTab(tab) {
+        closeDropdown();
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+        $('tab-' + tab).classList.add('active');
+        $('tabBtnHome').classList.toggle('nav-active-tab', tab === 'home');
+        $('tabBtnLab').classList.toggle('nav-active-tab', tab === 'lab');
+        $('tabBtnGuide').classList.toggle('nav-active-tab', tab === 'guide');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function goQuickOrder() {
+        openTab('home');
+        setTimeout(() => $('shop').scrollIntoView({ behavior: 'smooth' }), 60);
+      }
+
+      brandToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = brandDropdown.classList.toggle('open');
+        brandToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => { if (!$('brandMenuWrap').contains(e.target)) closeDropdown(); });
+
+      $('ddHomeBtn').addEventListener('click', () => openTab('home'));
+      $('ddQuickOrderBtn').addEventListener('click', goQuickOrder);
+      $('ddFarmersGuideBtn').addEventListener('click', () => openTab('guide'));
+      $('ddLabBtn').addEventListener('click', () => openTab('lab'));
+      $('tabBtnHome').addEventListener('click', () => openTab('home'));
+      $('tabBtnLab').addEventListener('click', () => openTab('lab'));
+      $('tabBtnGuide').addEventListener('click', () => openTab('guide'));
+      $('navShopBtn').addEventListener('click', goQuickOrder);
+      $('heroCtaPrimary').addEventListener('click', goQuickOrder);
+      $('heroLabBtn').addEventListener('click', () => openTab('lab'));
+
+      document.querySelectorAll('.home-section-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openTab('home');
+          setTimeout(() => { const t = $(link.dataset.section); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 60);
+        });
+      });
+
+      document.querySelectorAll('.guide-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.guide-panel').forEach(p => p.classList.remove('active'));
+          $('panel-' + btn.dataset.panel).classList.add('active');
+          document.querySelectorAll('.guide-subtab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      /* ======================= RENDERERS ======================= */
+      function renderProblems() {
+        $('problemGrid').innerHTML = tr('problems').map((p, i) =>
+          '<div class="card"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>').join('');
+      }
+
+      function renderLayers() {
+        const layers = tr('layers');
+        $('layerButtons').innerHTML = layers.map((l, i) =>
+          '<button type="button" class="layer-btn' + (i === currentLayer ? ' active' : '') + '" data-layer="' + i + '">' +
+          '<strong>' + l.title + '</strong><span>' + l.short + '</span></button>').join('');
+        $('layerButtons').querySelectorAll('.layer-btn').forEach(btn => {
+          btn.addEventListener('click', () => { currentLayer = parseInt(btn.dataset.layer, 10); renderLayers(); });
+        });
+        const d = layers[currentLayer];
+        $('layerDetail').innerHTML =
+          '<h3 style="color:var(--deep);font-size:1.3rem;margin-bottom:0.45rem;">' + d.title + '</h3>' +
+          '<p style="color:var(--muted);">' + d.desc + '</p>' +
+          '<ul>' + d.points.map(p => '<li>' + p + '</li>').join('') + '</ul>';
+      }
+
+      function renderCompare() {
+        $('compareBody').innerHTML = tr('compare').map((r, i) =>
+          '<tr><td><strong>' + r[0] + '</strong></td>' +
+          '<td><span class="tag-bad">' + tr('tagRisk') + '</span><br>' + r[1] + '</td>' +
+          '<td><span class="tag-good">' + tr('tagSolved') + '</span><br>' + r[2] + '</td></tr>').join('');
+      }
+
+      function renderFaq() {
+        const items = tr('faq');
+        $('faqList').innerHTML = items.map((f, i) =>
+          '<div class="faq-item' + (i === openFaq ? ' open' : '') + '">' +
+          '<button type="button" class="faq-q" data-i="' + i + '"><div><span class="faq-num">' + (i + 1) + '.</span> ' + f[0] + '</div><span>' + (i === openFaq ? '-' : '+') + '</span></button>' +
+          '<div class="faq-a">' + f[1] + '</div></div>').join('');
+        $('faqList').querySelectorAll('.faq-q').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const isOpen = item.classList.toggle('open');
+            btn.querySelector(':scope > span').textContent = isOpen ? '-' : '+';
+            openFaq = isOpen ? parseInt(btn.dataset.i, 10) : -1;
+          });
+        });
+      }
+
+      function renderRibbon() {
+        let html = '';
+        for (let n = 1; n <= 6; n++) {
+          const silica = n % 2 === 1;
+          html += '<div class="pouch-slot ' + (silica ? 'silica' : 'cinnamon') + '">' +
+            fmt(tr('pouchN'), { n: n }) + '<br>' + (silica ? '💧 ' + tr('silicaName') : '🌿 ' + tr('cinnName')) + '</div>';
+        }
+        $('ribbonVisual').innerHTML = html;
+      }
+
+      function renderSteps() {
+        $('stepsGrid').innerHTML = tr('steps').map((s, i) =>
+          '<div class="step-card"><div class="step-num">' + (i + 1) + '</div><div><strong>' + s[0] + '</strong><p>' + s[1] + '</p></div></div>').join('');
+      }
+
+      /* Presentation */
+      const dotsWrap = $('presentDots');
+      function renderSlides() {
+        const slides = tr('slides');
+        const word = tr('slideWord');
+        $('presentStage').innerHTML = slides.map((s, i) =>
+          '<div class="slide' + (i === currentSlide ? ' active' : '') + '">' +
+          '<span class="slide-kicker">' + word + ' ' + (i + 1) + ' · ' + s.k + '</span>' +
+          '<h2>' + s.h + '</h2><p class="lead">' + s.lead + '</p>' +
+          '<div class="slide-grid">' + s.c.map(c => '<div class="slide-card"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>').join('') + '</div></div>').join('');
+        dotsWrap.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'present-dot' + (idx === currentSlide ? ' active' : '');
+          dot.addEventListener('click', () => goToSlide(idx));
+          dotsWrap.appendChild(dot);
+        });
+        $('presentProgress').textContent = fmt(tr('slideFmt'), { a: currentSlide + 1, b: slides.length });
+      }
+      function goToSlide(idx) {
+        const n = tr('slides').length;
+        currentSlide = (idx + n) % n;
+        document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        document.querySelectorAll('.present-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        $('presentProgress').textContent = fmt(tr('slideFmt'), { a: currentSlide + 1, b: n });
+      }
+
+      const overlay = $('presentOverlay');
+      function openPresentation() {
+        closeDropdown();
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        goToSlide(0);
+      }
+      function closePresentation() {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (document.fullscreenElement) document.exitFullscreen();
+      }
+      $('navPresentBtn').addEventListener('click', openPresentation);
+      $('heroPresentBtn').addEventListener('click', openPresentation);
+      $('closePresentBtn').addEventListener('click', closePresentation);
+      $('prevSlideBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+      $('nextSlideBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+      $('fullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+      /* Press F anywhere to toggle fullscreen for the whole website */
+      function toggleFullscreen() {
+        const el = document.documentElement;
+        const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (!req) { showFsHint(); return; }
+        try {
+          let p;
+          if (!isFs) p = req.call(el);
+          else p = exit.call(document);
+          if (p && p.catch) p.catch(showFsHint);
+        } catch (err) { showFsHint(); }
+      }
+      function showFsHint() {
+        let n = document.getElementById('fsHint');
+        if (!n) {
+          n = document.createElement('div');
+          n.id = 'fsHint';
+          n.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#06402B;color:#e1ac00;border:2px solid #e1ac00;padding:0.7rem 1.1rem;border-radius:10px;font-weight:700;font-size:0.9rem;z-index:99999;max-width:90vw;text-align:center;';
+          n.textContent = 'Fullscreen is blocked here. Open this file directly in your browser (Chrome/Edge/Firefox) and press F again, or press F11.';
+          document.body.appendChild(n);
+        }
+        n.style.display = 'block';
+        clearTimeout(n._t);
+        n._t = setTimeout(() => { n.style.display = 'none'; }, 5000);
+      }
+      document.addEventListener('keydown', (e) => {
+        /* e.code works on any keyboard layout (English, Marathi, Hindi) */
+        if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        e.preventDefault();
+        toggleFullscreen();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('active')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goToSlide(currentSlide + 1); }
+        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+        if (e.key === 'Escape') closePresentation();
+      });
+
+      /* ======================= SHOP ======================= */
+      const packType = $('packType');
+      const qtyInput = $('qty');
+      let orderShown = false;
+
+      function shopValues() {
+        return { unit: parseInt(packType.value, 10), qty: Math.max(1, parseInt(qtyInput.value || '1', 10)) };
+      }
+      function updateShop() {
+        const v = shopValues();
+        $('shopPrice').textContent = '₹' + v.unit;
+        $('summaryText').textContent = fmt(tr('summaryFmt'), { n: v.qty, kg: v.qty * 50, total: (v.unit * v.qty).toLocaleString('en-IN') });
+        if (orderShown) showOrder();
+      }
+      function showOrder() {
+        const v = shopValues();
+        const msg = $('orderMsg');
+        msg.style.display = 'block';
+        msg.textContent = '🎉 ' + fmt(tr('orderFmt'), { n: v.qty, total: (v.unit * v.qty).toLocaleString('en-IN') });
+      }
+      packType.addEventListener('change', updateShop);
+      qtyInput.addEventListener('input', updateShop);
+      let orderTimer = null;
+      $('buyBtn').addEventListener('click', () => {
+        orderShown = true;
+        showOrder();
+        clearTimeout(orderTimer);
+        orderTimer = setTimeout(() => {
+          orderShown = false;
+          $('orderMsg').style.display = 'none';
+        }, 3000);
+      });
+
+      
+      const labMoisture = $('labMoisture');
+      const labHumidity = $('labHumidity');
+      const labDays = $('labDays');
+
+      function updateLab() {
+        const m = parseFloat(labMoisture.value);
+        const h = parseInt(labHumidity.value, 10);
+        const d = parseInt(labDays.value, 10);
+
+        $('labMoistureVal').textContent = m + '%';
+        $('labHumidityVal').textContent = h + '%';
+        $('labDaysVal').textContent = d + ' ' + tr('daysUnit');
+
+        let risk = Math.max(0, (m - 10) * 6 + (h - 40) * 0.65 + (d / 180) * 20);
+        let silicaLoad = 0;
+        const qg = labMode === 'quiltguard';
+
+        if (qg) {
+          risk = Math.round(Math.min(100, Math.max(4, risk * 0.34)));
+          silicaLoad = Math.round(Math.min(100, Math.max(10, (m - 9) * 5.5 + (d / 180) * 25 + (h - 40) * 0.12)));
+        } else {
+          risk = Math.round(Math.min(100, Math.max(10, risk)));
+        }
+
+        const pill = $('labStatusPill');
+        const riskBar = $('labRiskBar');
+        $('labRiskScore').textContent = risk + ' / 100';
+        $('labSilicaLoad').textContent = qg ? silicaLoad + '%' : tr('naText');
+        riskBar.style.width = risk + '%';
+        $('labSilicaBar').style.width = silicaLoad + '%';
+
+        let key;
+        if (risk < 35) {
+          pill.className = 'status-pill status-safe'; pill.textContent = '🟢 ' + tr('pillLow');
+          riskBar.style.background = 'var(--success)'; key = qg ? 'advQGlow' : 'advOrdLow';
+        } else if (risk < 65) {
+          pill.className = 'status-pill status-warn'; pill.textContent = '🟡 ' + tr('pillMod');
+          riskBar.style.background = 'var(--warn)'; key = qg ? 'advQGmod' : 'advOrdMod';
+        } else {
+          pill.className = 'status-pill status-risk'; pill.textContent = '🔴 ' + tr('pillHigh');
+          riskBar.style.background = 'var(--danger)'; key = qg ? 'advQGhigh' : 'advOrdHigh';
+        }
+        $('labAdvice').textContent = fmt(tr(key), { d: d });
+      }
+      document.querySelectorAll('.lab-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lab-mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          labMode = btn.dataset.mode;
+          updateLab();
+        });
+      });
+      labMoisture.addEventListener('input', updateLab);
+      labHumidity.addEventListener('input', updateLab);
+      labDays.addEventListener('input', updateLab);
+
+      
+      const calcSacks = $('calcSacks');
+      const calcPrice = $('calcPrice');
+      const calcLoss = $('calcLoss');
+      const calcCost = $('calcCost');
+      function updateCalc() {
+        const sacks = parseInt(calcSacks.value, 10);
+        const price = parseFloat(calcPrice.value || '0');
+        const lossPct = parseInt(calcLoss.value, 10);
+        const unitCost = parseFloat(calcCost.value || '0');
+        $('calcSacksVal').textContent = sacks;
+        $('calcLossVal').textContent = lossPct + '%';
+
+        const totalKg = sacks * 50;
+        const savedKg = Math.round(totalKg * (lossPct / 100) * 0.9);
+        const valuePerSeason = Math.round(savedKg * price);
+        const totalCost = Math.round(sacks * unitCost);
+        /* 4 seasons = middle of the 3–5+ season life of a QuiltGuard sack */
+        const net4 = valuePerSeason * 4 - totalCost;
+
+        $('mTotalKg').textContent = totalKg.toLocaleString('en-IN') + ' kg';
+        $('mSavedKg').textContent = savedKg.toLocaleString('en-IN') + ' kg';
+        $('mSavedMoney').textContent = '₹' + valuePerSeason.toLocaleString('en-IN');
+        $('mCostTotal').textContent = '₹' + totalCost.toLocaleString('en-IN');
+        $('mPaybackVal').textContent = valuePerSeason > 0
+          ? (totalCost / valuePerSeason).toFixed(1) + ' ' + tr('seasonsUnit')
+          : '—';
+        $('mNetVal').textContent = (net4 < 0 ? '−₹' : '₹') + Math.abs(net4).toLocaleString('en-IN');
+      }
+      document.querySelectorAll('.grain-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.grain-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          calcPrice.value = pill.dataset.price;
+          updateCalc();
+        });
+      });
+      calcSacks.addEventListener('input', updateCalc);
+      calcPrice.addEventListener('input', updateCalc);
+      calcLoss.addEventListener('input', updateCalc);
+      calcCost.addEventListener('input', updateCalc);
+
+     
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (EM[k] ? EM[k] + ' ' : '') + tr(k); });
+        document.querySelectorAll('#packType option').forEach(opt => { opt.textContent = tr(opt.dataset.key); });
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        document.title = 'QuiltGuard | ' + (lang === 'en' ? 'Modular 50 kg Grain Storage Sack' : tr('heroTitle').replace('QuiltGuard: ', ''));
+
+        renderProblems();
+        renderLayers();
+        renderCompare();
+        renderFaq();
+        renderRibbon();
+        renderSteps();
+        renderSlides();
+        updateShop();
+        updateLab();
+        updateCalc();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lang = btn.dataset.lang;
+          try { localStorage.setItem('qg-lang', lang); } catch (e) {}
+          applyLang();
+        });
+      });
+
+      applyLang();
+    });
+  </script>
+</body>
+</html>
