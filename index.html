@@ -204,6 +204,18 @@
     .faq-a { display: none; padding: 0 1.25rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
     .faq-item.open .faq-a { display: block; }
     .faq-num { display: inline-block; min-width: 1.9rem; color: var(--primary); }
+    .faq-maker { margin-top: 1.75rem; padding: 1.35rem; background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .faq-maker h3 { color: var(--deep); font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .faq-maker p { color: var(--muted); margin-bottom: 1rem; }
+    .faq-maker label { display: block; color: var(--deep); font-weight: 700; margin-bottom: 0.35rem; }
+    .faq-maker input, .faq-maker textarea { width: 100%; border: 1.5px solid var(--primary-light); border-radius: 8px; padding: 0.72rem 0.82rem; background: #ffffff; color: var(--text); font-size: 0.95rem; margin-bottom: 0.9rem; }
+    .faq-maker textarea { min-height: 105px; resize: vertical; }
+    .faq-maker input:focus, .faq-maker textarea:focus { outline: 2px solid var(--accent); border-color: var(--deep); }
+    .faq-maker-actions { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+    .faq-maker button { border: none; border-radius: 999px; background: var(--deep); color: var(--accent); padding: 0.68rem 1.15rem; font-weight: 800; cursor: pointer; }
+    .faq-maker button:hover { background: var(--primary); }
+    .faq-maker-status { color: var(--success); font-weight: 700; }
+    .faq-maker-status.error { color: var(--danger); }
 
     .present-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, #06402B 0%, #163b0b 60%, #265806 100%); color: #ffffff; flex-direction: column; justify-content: space-between; padding: 1.5rem 4%; }
     .present-overlay.active { display: flex; }
@@ -363,6 +375,18 @@
       <h2 class="section-title" data-i18n="faqTitle"></h2>
       <p class="section-sub" data-i18n="faqSub"></p>
       <div id="faqList"></div>
+      <form id="faqMaker" class="faq-maker">
+        <h3 data-i18n="faqMakeTitle"></h3>
+        <p data-i18n="faqMakeSub"></p>
+        <label for="faqQuestion" data-i18n="faqQuestionLabel"></label>
+        <input id="faqQuestion" type="text" maxlength="180" data-i18n-placeholder="faqQuestionPlaceholder" required />
+        <label for="faqAnswer" data-i18n="faqAnswerLabel"></label>
+        <textarea id="faqAnswer" maxlength="600" data-i18n-placeholder="faqAnswerPlaceholder" required></textarea>
+        <div class="faq-maker-actions">
+          <button type="submit" data-i18n="faqAdd"></button>
+          <span id="faqMakerStatus" class="faq-maker-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </section>
   </div>
 
@@ -600,6 +624,15 @@
 
           faqTitle: "Frequently Asked Questions",
           faqSub: "15 quick answers about cost, design, materials, safe use and honest limits.",
+          faqMakeTitle: "Make Your Own FAQ",
+          faqMakeSub: "Add your own question and answer to the FAQ list.",
+          faqQuestionLabel: "Question",
+          faqAnswerLabel: "Answer",
+          faqQuestionPlaceholder: "Type your question",
+          faqAnswerPlaceholder: "Write your answer",
+          faqAdd: "Add FAQ",
+          faqAdded: "Your FAQ was added.",
+          faqRequired: "Please enter both a question and an answer.",
           faq: [
             ["How much does one 50 kg QuiltGuard sack cost?", "Roughly ₹250–₹330 for a prototype unit (built locally in Virar/Vasai) and ₹180–₹250 at bulk factory scale. Ten prototype sacks (500 kg) cost about ₹2,500–₹3,300. Because one unit is designed to last 3–5+ seasons, the effective cost is roughly ₹55 per season for 50 kg of protected storage (for example, ~₹220 spread over 4 seasons). These are practical estimates, not guaranteed quotes—actual cost depends on supplier rates, order size and stitching labour."],
             ["How is the outer sack different from a normal market bori?", "A normal bori is a thin, single-use woven bag that rips easily and lets rats chew through. QuiltGuard uses an extra-thick, tightly woven heavy-duty outer sack with double-stitched reinforced bottom corners, an anti-slip textured weave and stitched side grab loops—paired with an airtight inner liner and a moisture-absorbing ribbon."],
@@ -744,6 +777,15 @@
 
           faqTitle: "वारंवार विचारले जाणारे प्रश्न",
           faqSub: "खर्च, रचना, साहित्य, सुरक्षित वापर आणि मर्यादा यांविषयी १५ झटपट उत्तरे.",
+          faqMakeTitle: "तुमचा स्वतःचा FAQ तयार करा",
+          faqMakeSub: "FAQ सूचीत जोडण्यासाठी तुमचा स्वतःचा प्रश्न आणि उत्तर लिहा.",
+          faqQuestionLabel: "प्रश्न",
+          faqAnswerLabel: "उत्तर",
+          faqQuestionPlaceholder: "तुमचा प्रश्न लिहा",
+          faqAnswerPlaceholder: "तुमचे उत्तर लिहा",
+          faqAdd: "FAQ जोडा",
+          faqAdded: "तुमचा FAQ जोडला.",
+          faqRequired: "कृपया प्रश्न आणि उत्तर दोन्ही भरा.",
           faq: [
             ["एका ५० किलो QuiltGuard पोत्याची किंमत किती?", "प्रोटोटाइप युनिट (विरार/वसई येथे स्थानिक पातळीवर बनवलेले) साधारण ₹250–₹330 आणि मोठ्या कारखाना स्तरावर ₹180–₹250. दहा प्रोटोटाइप पोती (५०० किलो) सुमारे ₹2,500–₹3,300 मध्ये पडतात. एक युनिट ३–५+ हंगाम टिकेल अशी रचना असल्याने ५० किलो सुरक्षित साठवणीचा प्रभावी खर्च साधारण प्रति हंगाम ₹55 येतो (उदा. ४ हंगामांत विभागलेले ~₹220). हे व्यावहारिक अंदाज आहेत, निश्चित दरपत्रक नाही—प्रत्यक्ष खर्च पुरवठादाराचे दर, ऑर्डरचे प्रमाण आणि शिलाई मजुरीवर अवलंबून असतो."],
             ["बाहेरचे पोते नेहमीच्या बाजारातील बोरीपेक्षा वेगळे कसे?", "नेहमीची बोरी पातळ, एकदाच वापरायची विणलेली पिशवी असते जी सहज फाटते आणि उंदीर कुरतडतात. QuiltGuard मध्ये अतिशय जाड, घट्ट विणलेले मजबूत बाहेरचे पोते, दुहेरी शिवणीचे मजबूत तळाचे कोपरे, घसरणविरोधी विण आणि शिवलेल्या बाजूच्या पकडीच्या पट्ट्या आहेत—सोबत हवाबंद आतील लायनर आणि ओलावा शोषणारी पट्टी."],
@@ -888,6 +930,15 @@
 
           faqTitle: "अक्सर पूछे जाने वाले सवाल",
           faqSub: "लागत, डिज़ाइन, सामग्री, सुरक्षित उपयोग और सीमाओं के बारे में 15 त्वरित जवाब।",
+          faqMakeTitle: "अपना खुद का FAQ बनाएं",
+          faqMakeSub: "FAQ सूची में जोड़ने के लिए अपना सवाल और जवाब लिखें।",
+          faqQuestionLabel: "सवाल",
+          faqAnswerLabel: "जवाब",
+          faqQuestionPlaceholder: "अपना सवाल लिखें",
+          faqAnswerPlaceholder: "अपना जवाब लिखें",
+          faqAdd: "FAQ जोड़ें",
+          faqAdded: "आपका FAQ जोड़ दिया गया।",
+          faqRequired: "कृपया सवाल और जवाब दोनों दर्ज करें।",
           faq: [
             ["एक 50 किलो QuiltGuard बोरी की कीमत कितनी है?", "प्रोटोटाइप यूनिट (विरार/वसई में स्थानीय स्तर पर बनी) लगभग ₹250–₹330 और थोक फैक्ट्री स्तर पर ₹180–₹250। दस प्रोटोटाइप बोरियां (500 किलो) करीब ₹2,500–₹3,300 की पड़ती हैं। एक यूनिट 3–5+ मौसम चलने के लिए बनी है, इसलिए 50 किलो सुरक्षित भंडारण की असरदार लागत लगभग ₹55 प्रति मौसम बैठती है (जैसे 4 मौसमों में बंटे ~₹220)। ये व्यावहारिक अनुमान हैं, पक्के कोटेशन नहीं—असली लागत सप्लायर के दाम, ऑर्डर की मात्रा और सिलाई मज़दूरी पर निर्भर करती है।"],
             ["बाहरी बोरी साधारण बाज़ार की बोरी से कैसे अलग है?", "साधारण बोरी पतली, एक बार इस्तेमाल होने वाली बुनी थैली होती है जो आसानी से फटती है और चूहे कुतर देते हैं। QuiltGuard में बेहद मोटी, कसकर बुनी मज़बूत बाहरी बोरी, दोहरी सिलाई वाले मज़बूत निचले कोने, फिसलनरोधी बुनाई और सिली हुई साइड पकड़ पट्टियां हैं—साथ में हवाबंद भीतरी लाइनर और नमी सोखने वाली पट्टी।"],
@@ -975,6 +1026,9 @@
       const tr = (k) => (T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
       const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
       const $ = (id) => document.getElementById(id);
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
 
       /* ======================= EMOJIS (same in every language) ======================= */
       const EM = {
@@ -986,6 +1040,7 @@
       let labMode = 'quiltguard';
       let currentSlide = 0;
       let openFaq = 0;
+      let customFaqs = [];
 
       /* ======================= TABS / NAV ======================= */
       const brandDropdown = $('brandDropdown');
@@ -1073,11 +1128,11 @@
       }
 
       function renderFaq() {
-        const items = tr('faq');
+        const items = tr('faq').concat(customFaqs);
         $('faqList').innerHTML = items.map((f, i) =>
           '<div class="faq-item' + (i === openFaq ? ' open' : '') + '">' +
-          '<button type="button" class="faq-q" data-i="' + i + '"><div><span class="faq-num">' + (i + 1) + '.</span> ' + f[0] + '</div><span>' + (i === openFaq ? '-' : '+') + '</span></button>' +
-          '<div class="faq-a">' + f[1] + '</div></div>').join('');
+          '<button type="button" class="faq-q" data-i="' + i + '"><div><span class="faq-num">' + (i + 1) + '. </span> ' + escapeHtml(f[0]) + '</div><span>' + (i === openFaq ? '-' : '+') + '</span></button>' +
+          '<div class="faq-a">' + escapeHtml(f[1]) + '</div></div>').join('');
         $('faqList').querySelectorAll('.faq-q').forEach(btn => {
           btn.addEventListener('click', () => {
             const item = btn.parentElement;
@@ -1087,6 +1142,28 @@
           });
         });
       }
+
+      $('faqMaker').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const question = $('faqQuestion').value.trim();
+        const answer = $('faqAnswer').value.trim();
+        const status = $('faqMakerStatus');
+
+        if (!question || !answer) {
+          status.dataset.i18n = 'faqRequired';
+          status.textContent = tr('faqRequired');
+          status.classList.add('error');
+          return;
+        }
+
+        customFaqs.push([question, answer]);
+        openFaq = tr('faq').length + customFaqs.length - 1;
+        renderFaq();
+        e.currentTarget.reset();
+        status.dataset.i18n = 'faqAdded';
+        status.textContent = tr('faqAdded');
+        status.classList.remove('error');
+      });
 
       function renderRibbon() {
         let html = '';
@@ -1334,6 +1411,7 @@
       function applyLang() {
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (EM[k] ? EM[k] + ' ' : '') + tr(k); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = tr(el.dataset.i18nPlaceholder); });
         document.querySelectorAll('#packType option').forEach(opt => { opt.textContent = tr(opt.dataset.key); });
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
         document.title = 'QuiltGuard | ' + (lang === 'en' ? 'Modular 50 kg Grain Storage Sack' : tr('heroTitle').replace('QuiltGuard: ', ''));
@@ -1363,3 +1441,4 @@
   </script>
 </body>
 </html>
+
